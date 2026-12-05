@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "npx vite build --base=/upi-wrong-payment-recovery/app/ --outDir _site/app && cp site/index.html _site/index.html && cp -r docs/images _site/images && cp -r mockups/stitch_phonepe_ui_mockups _site/mockups",
+  "outputDirectory": "_site"
+}
