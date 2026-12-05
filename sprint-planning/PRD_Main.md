@@ -263,7 +263,7 @@ No baseline exists for these yet. PhonePe's wrong-payment volumes and recovery r
 
 ## 14 Mock-ups
 
-The four core screens, from [mockups](../mockups/). The clickable version is in the [prototype](https://cercit.github.io/upi-wrong-payment-recovery/app/).
+The four core screens, from [mockups](../mockups/). The clickable version is in the [prototype](https://samsm.vercel.app/upi-wrong-payment-recovery/app/).
 
 | Screen | What it shows |
 |---|---|

@@ -18,7 +18,7 @@ Status (updated 4 Oct, evening): stories, 5 sprints and all 48 tasks are in Jira
 | **Sprint sheet (source of truth)** | https://docs.google.com/spreadsheets/d/1Jyk3pU8AEDiPfcr6Bybk8mqeAhtYPEHQoyza7hfkorg/edit |
 | **Jira project PhonePe_Recovery (PR)** | https://samsm.atlassian.net/jira/software/projects/PR/boards |
 | Trello workspace (board not built yet) | https://trello.com/w/userworkspace36269893 |
-| GitHub repo (renamed 4 Oct, public) | https://github.com/cercit/upi-wrong-payment-recovery · site https://cercit.github.io/upi-wrong-payment-recovery/ |
+| GitHub repo (renamed 4 Oct, public) | https://github.com/cercit/upi-wrong-payment-recovery · site https://samsm.vercel.app/upi-wrong-payment-recovery/ |
 | Reusable prompts | Vault/PM-Course/Prompt-Library, prompts 16–22 |
 | Good sample used as benchmark | A classmate's sprint-plan workbook (not included) |
 
