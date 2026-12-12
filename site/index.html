@@ -31,8 +31,19 @@
   nav .wrap { display: flex; align-items: center; gap: 22px; height: 60px; overflow-x: auto; }
   nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; white-space: nowrap; text-decoration: none; color: var(--ink); }
   nav .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--pur); color: #ffd94d; display: grid; place-items: center; font-weight: 800; }
-  nav a.l { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  nav a.l { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
   nav a.l:hover { color: var(--ink); }
+  nav .links { display: contents; }
+  nav .menu-btn { display: none; margin-left: auto; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 14px; cursor: pointer; align-items: center; gap: 8px; }
+  @media (max-width: 900px) {
+    nav .wrap { overflow: visible; gap: 12px; }
+    nav .menu-btn { display: inline-flex; }
+    nav .links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 20px 12px; box-shadow: 0 10px 20px rgba(0,0,0,.08); }
+    nav.open .links { display: flex; }
+    nav a.l { font-size: 16px; min-height: 48px; border-bottom: 1px solid var(--line); }
+    nav a.l:last-child { border-bottom: 0; }
+  }
+  .more { display: inline-block; padding: 10px 0; }
 
   header.hero { padding: 64px 0 40px; }
   .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pur); }
@@ -44,7 +55,7 @@
   .btn.ghost { color: var(--pur); background: transparent; }
   .note { display: inline-block; background: #fff4c4; color: #3d3b52; padding: 10px 16px; font-size: 24px; transform: rotate(-1.5deg); margin-top: 28px; box-shadow: 0 5px 12px rgba(0,0,0,.08); }
 
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
   h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.01em; margin-bottom: 18px; }
   h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
   p + p { margin-top: 10px; }
@@ -89,7 +100,7 @@
   .gantt td.demo { background: var(--grn-bg); color: var(--grn); font-weight: 800; }
   .crit td:first-child { font-weight: 800; }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  .shots img { border-radius: 22px; }
+  .shots img { border-radius: 22px; max-width: 100%; height: auto; }
   footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
   @media (max-width: 600px) { header.hero { padding-top: 40px; } .card { padding: 18px; } }
 </style>
@@ -102,6 +113,8 @@
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="mark">₹</span>UPI Recover</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu <span aria-hidden="true">☰</span></button>
+  <div class="links" id="navlinks">
   <a class="l" href="#problem">Problem</a>
   <a class="l" href="#users">Users</a>
   <a class="l" href="#research">Research</a>
@@ -110,6 +123,7 @@
   <a class="l" href="#screens">Screens</a>
   <a class="l" href="#sprint">Sprint plan</a>
   <a class="l" href="app/">Prototype</a>
+  </div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -155,14 +169,14 @@
     <button role="tab" aria-selected="false" data-p="p2">Empathy map</button>
     <button role="tab" aria-selected="false" data-p="p3">Journey map</button>
   </div>
-  <figure class="panel" id="p1"><a href="images/persona-poster.png"><img src="images/persona-poster.png" alt="User persona poster: Ritika Sharma and Sunita Yadav" loading="lazy" width="1920" height="1080"></a><figcaption>Tap to open full size.</figcaption></figure>
-  <figure class="panel" id="p2" hidden><a href="images/empathy-map.png"><img src="images/empathy-map.png" alt="Empathy map: what Ritika thinks, sees, hears and feels" loading="lazy" width="1920" height="1080"></a><figcaption>Think · See · Hear · Feel, and the problem-to-outcome chain.</figcaption></figure>
-  <figure class="panel" id="p3" hidden><a href="images/journey-map.png"><img src="images/journey-map.png" alt="Customer journey map from awareness to loyalty" loading="lazy" width="1920" height="1080"></a><figcaption>Five stages, from panic to trust, with pain points and opportunities.</figcaption></figure>
+  <figure class="panel" id="p1"><a href="images/persona-poster.webp"><img src="images/persona-poster.webp" alt="User persona poster: Ritika Sharma and Sunita Yadav" loading="lazy" width="1920" height="1080"></a><figcaption>Tap to open full size.</figcaption></figure>
+  <figure class="panel" id="p2" hidden><a href="images/empathy-map.webp"><img src="images/empathy-map.webp" alt="Empathy map: what Ritika thinks, sees, hears and feels" loading="lazy" width="1920" height="1080"></a><figcaption>Think · See · Hear · Feel, and the problem-to-outcome chain.</figcaption></figure>
+  <figure class="panel" id="p3" hidden><a href="images/journey-map.webp"><img src="images/journey-map.webp" alt="Customer journey map from awareness to loyalty" loading="lazy" width="1920" height="1080"></a><figcaption>Five stages, from panic to trust, with pain points and opportunities.</figcaption></figure>
 </div></section>
 
 <section id="research"><div class="wrap">
   <h2>What competitors do</h2>
-  <p style="color:var(--muted);margin-bottom:16px">15 features benchmarked across Google Pay, Paytm, BHIM, NPCI and payment systems in the UK, EU, Australia, Brazil and the US. <a href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/competitor-features.md">Full research with sources →</a></p>
+  <p style="color:var(--muted);margin-bottom:16px">15 features benchmarked across Google Pay, Paytm, BHIM, NPCI and payment systems in the UK, EU, Australia, Brazil and the US. <a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/competitor-features.md">Full research with sources →</a></p>
   <div class="grid g3">
     <div class="card"><h3>India today</h3><p>Every app shows the payee's bank name before paying, and routes complaints through NPCI's UDIR. But the dispute is a generic form, sometimes locked for 2 days, and the recipient returning the money stays voluntary.</p></div>
     <div class="card"><h3>Brazil (Pix)</h3><p>The recipient gets a "Return payment" button, a one-tap full or partial return within 90 days. A contest button makes the receiving bank freeze the funds.</p></div>
@@ -204,12 +218,12 @@
 
 <section id="screens"><div class="wrap">
   <h2>Screens</h2>
-  <p style="color:var(--muted);margin-bottom:16px">Mock-ups of the core flow. <a href="app/">Open the clickable prototype →</a></p>
+  <p style="color:var(--muted);margin-bottom:16px">Mock-ups of the core flow. <a class="more" href="app/">Open the clickable prototype →</a></p>
   <div class="shots">
-    <figure><img src="mockups/1._transaction_receipt_one_tap_recover/screen.png" alt="Transaction receipt with a Recover payment button" loading="lazy"><figcaption>1 · Receipt with one-tap Recover</figcaption></figure>
-    <figure><img src="mockups/2._recovery_request_submission/screen.png" alt="Pre-filled recovery request submission" loading="lazy"><figcaption>2 · Pre-filled request</figcaption></figure>
-    <figure><img src="mockups/3._recipient_easy_return_screen/screen.png" alt="Recipient easy return screen" loading="lazy"><figcaption>3 · Recipient Easy Return</figcaption></figure>
-    <figure><img src="mockups/4._live_recovery_tracker/screen.png" alt="Live recovery tracker timeline" loading="lazy"><figcaption>4 · Live Tracker</figcaption></figure>
+    <figure><img src="mockups/1._transaction_receipt_one_tap_recover/screen.webp" width="572" height="1600" alt="Transaction receipt with a Recover payment button" loading="lazy"><figcaption>1 · Receipt with one-tap Recover</figcaption></figure>
+    <figure><img src="mockups/2._recovery_request_submission/screen.webp" width="521" height="1600" alt="Pre-filled recovery request submission" loading="lazy"><figcaption>2 · Pre-filled request</figcaption></figure>
+    <figure><img src="mockups/3._recipient_easy_return_screen/screen.webp" width="538" height="1600" alt="Recipient easy return screen" loading="lazy"><figcaption>3 · Recipient Easy Return</figcaption></figure>
+    <figure><img src="mockups/4._live_recovery_tracker/screen.webp" width="440" height="1600" alt="Live recovery tracker timeline" loading="lazy"><figcaption>4 · Live Tracker</figcaption></figure>
   </div>
 </div></section>
 
@@ -265,7 +279,7 @@
     <div class="card tint-blu"><h3>A quarter-long story</h3><p>"Prefilled request + case ID" was sized XL. Splitting it into a screen (M) and a case service (L) exposed the critical path, and the plan went from 5 to 9 weeks.</p></div>
     <div class="card tint-grn"><h3>The scam path</h3><p>A scam report must never contact the recipient. It goes straight to the 1930 helpline and cybercrime.gov.in, so scammers can't use the flow to pressure people.</p></div>
   </div>
-  <p style="margin-top:18px"><a href="https://github.com/cercit/upi-wrong-payment-recovery/tree/main/sprint-planning">Stories, acceptance criteria, sizing and learnings on GitHub →</a></p>
+  <p style="margin-top:18px"><a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/tree/main/sprint-planning">Stories, acceptance criteria, sizing and learnings on GitHub →</a></p>
 </div></section>
 
 <footer><div class="wrap">
@@ -273,6 +287,16 @@
 </div></footer>
 
 <script>
+  (function () {
+    var nav = document.querySelector('nav'), btn = nav.querySelector('.menu-btn');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.links a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
   document.querySelectorAll('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });

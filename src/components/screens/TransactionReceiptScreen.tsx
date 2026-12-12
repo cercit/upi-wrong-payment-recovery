@@ -106,7 +106,7 @@ export const TransactionReceiptScreen: React.FC<TransactionReceiptScreenProps> =
             </div>
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1">
-                <span className="text-sm text-[#121c2a] font-semibold truncate">
+                <span className="text-sm text-[#121c2a] font-semibold leading-tight break-words">
                   Ramesh Kumar
                 </span>
                 <span
@@ -116,7 +116,7 @@ export const TransactionReceiptScreen: React.FC<TransactionReceiptScreenProps> =
                   check_circle
                 </span>
               </div>
-              <span className="text-xs text-[#4b4452] truncate">ramesh.k98@okaxis</span>
+              <span className="text-xs text-[#4b4452] break-all">ramesh.k98@okaxis</span>
             </div>
           </div>
 
