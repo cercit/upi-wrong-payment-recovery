@@ -273,7 +273,7 @@ export const RecoveryRequestScreen: React.FC<RecoveryRequestScreenProps> = ({
       </div>
 
       {/* Sticky Bottom Confirmation Bar */}
-      <div className="fixed bottom-16 left-0 right-0 z-30 bg-[#f8f9ff]/95 backdrop-blur-md px-4 py-3 shadow-[0_-4px_20px_rgba(71,0,133,0.06)] border-t border-[#e6eeff]">
+      <div className="fixed bottom-16 left-0 right-0 mx-auto max-w-[440px] z-30 bg-[#f8f9ff]/95 backdrop-blur-md px-4 py-3 shadow-[0_-4px_20px_rgba(71,0,133,0.06)] border-t border-[#e6eeff]">
         <div className="w-full max-w-lg mx-auto flex flex-col gap-2">
           <button
             type="button"

@@ -31,7 +31,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ currentTab, onTabChange })
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-[#e6eeff] shadow-[0_-2px_12px_rgba(95,37,159,0.06)] pb-safe">
+    <nav className="fixed bottom-0 left-0 right-0 mx-auto max-w-[440px] z-40 bg-white/95 backdrop-blur-xl border-t border-[#e6eeff] shadow-[0_-2px_12px_rgba(95,37,159,0.06)] pb-safe">
       <div className="max-w-lg mx-auto flex justify-around items-center h-16 px-2">
         {tabs.map((tab) => {
           const isActive = currentTab === tab.id;
