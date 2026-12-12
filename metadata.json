@@ -1,6 +1,6 @@
 {
-  "name": "PhonePe UPI Easy-Return & Live Recovery",
-  "description": "Production fintech interface for accidental UPI payment recovery, instant reversal prompts, and live dispute tracking.",
+  "name": "UPI Recover prototype: wrong UPI payment recovery (PM case study concept)",
+  "description": "Clickable concept prototype from a PM case study: recovering a wrong UPI payment, with one-tap return prompts and case tracking. Not a real PhonePe product.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
