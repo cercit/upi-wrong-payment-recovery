@@ -66,8 +66,16 @@
   }
 }
 
+/* Only the icons this app uses, made by tools/icons.py. "block" keeps the icon names hidden while it loads. */
+@font-face {
+  font-family: 'UPI Recover Icons';
+  src: url('./assets/icons.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
 .material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
+  font-family: 'UPI Recover Icons';
   font-weight: normal;
   font-style: normal;
   display: inline-block;

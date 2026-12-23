@@ -1,10 +1,10 @@
 import React from 'react';
-import { ASSETS } from '../data/mockData';
-import { ScreenTab } from '../types';
+import { LOGO } from '../data/mockData';
+import { Icon } from './Icon';
 
 interface HeaderProps {
-  currentTab: ScreenTab;
   title: string;
+  initials: string;
   showBack?: boolean;
   onBack?: () => void;
   onHelpClick?: () => void;
@@ -13,6 +13,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   title,
+  initials,
   showBack,
   onBack,
   onHelpClick,
@@ -29,21 +30,19 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onBack}
               className="w-10 h-10 -ml-1 flex items-center justify-center rounded-full text-[#121c2a] hover:text-[#470085] hover:bg-[#e6eeff] transition-colors active:scale-95"
             >
-              <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+              <Icon name="arrow_back" className="text-[24px]" />
             </button>
           ) : (
             <img
               alt="UPI Recover logo"
               className="h-8 w-auto object-contain flex-shrink-0"
-              src={ASSETS.phonePeLogo}
+              src={LOGO}
             />
           )}
 
           <div className="flex flex-col min-w-0">
             {!showBack && (
-              <span className="text-[10px] text-[#470085] uppercase font-bold tracking-wider leading-none mb-0.5">
-                PhonePe UPI
-              </span>
+              <span className="text-[12px] text-[#470085] font-bold leading-none mb-1">Concept demo</span>
             )}
             <h1 className="text-[16px] text-[#121c2a] font-semibold truncate leading-tight">
               {title}
@@ -54,11 +53,11 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-1 flex-shrink-0">
           <button
             type="button"
-            aria-label="UPI Help & Support"
+            aria-label="Help"
             onClick={onHelpClick}
             className="w-10 h-10 flex items-center justify-center rounded-full text-[#4b4452] hover:text-[#470085] hover:bg-[#e6eeff] transition-colors active:scale-95"
           >
-            <span className="material-symbols-outlined text-[22px]">help_outline</span>
+            <Icon name="help" className="text-[22px]" />
           </button>
           <button
             type="button"
@@ -66,11 +65,9 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onProfileClick}
             className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#e6eeff] transition-colors"
           >
-            <img
-              alt="Profile"
-              className="w-8 h-8 rounded-full object-cover ring-2 ring-transparent hover:ring-[#470085]/30 transition-all"
-              src={ASSETS.userProfile}
-            />
+            <span className="w-8 h-8 rounded-full bg-[#ffddb8] text-[#653e00] text-[12px] font-bold flex items-center justify-center">
+              {initials}
+            </span>
           </button>
         </div>
       </div>

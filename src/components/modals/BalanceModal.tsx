@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Icon } from '../Icon';
 
 interface BalanceModalProps {
   isOpen: boolean;
@@ -20,28 +21,29 @@ export const BalanceModal: React.FC<BalanceModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
       <div className="bg-white rounded-t-3xl p-5 shadow-2xl w-full max-w-lg mx-auto pb-safe">
         <div className="flex items-center justify-between pb-3 border-b border-[#e6eeff]">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[#eff4ff] text-[#470085] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+              <Icon name="account_balance_wallet" className="text-[18px]" />
             </div>
             <h3 className="text-base font-bold text-[#121c2a]">Bank Balance</h3>
           </div>
           <button
             type="button"
-            className="w-8 h-8 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a]"
+            aria-label="Close"
+            className="w-10 h-10 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a]"
             onClick={onClose}
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <Icon name="close" className="text-[18px]" />
           </button>
         </div>
 
         <div className="mt-4 p-4 rounded-xl bg-[#eff4ff] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#470085] shadow-xs">
-              <span className="material-symbols-outlined text-[20px]">account_balance</span>
+              <Icon name="account_balance" className="text-[20px]" />
             </div>
             <div>
               <p className="text-sm font-bold text-[#121c2a]">HDFC Bank</p>
@@ -60,8 +62,8 @@ export const BalanceModal: React.FC<BalanceModalProps> = ({ isOpen, onClose }) =
             </p>
             <p className="text-3xl font-extrabold text-[#006c49] mt-1">₹38,940.50</p>
             <p className="text-[11px] text-[#00714d] mt-1 flex items-center justify-center gap-1">
-              <span className="material-symbols-outlined text-[14px]">sync</span>
-              Updated just now via UPI NPCI CBS
+              <Icon name="sync" className="text-[14px]" />
+              Demo balance
             </p>
           </div>
         ) : (
@@ -74,13 +76,13 @@ export const BalanceModal: React.FC<BalanceModalProps> = ({ isOpen, onClose }) =
             >
               {loading ? (
                 <>
-                  <span className="material-symbols-outlined animate-spin text-[18px]">sync</span>
-                  <span>Fetching CBS Balance...</span>
+                  <Icon name="sync" className="animate-spin text-[18px]" />
+                  <span>Checking…</span>
                 </>
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-[18px]">pin</span>
-                  <span>Fetch Balance via UPI PIN</span>
+                  <Icon name="pin" className="text-[18px]" />
+                  <span>Show balance</span>
                 </>
               )}
             </button>

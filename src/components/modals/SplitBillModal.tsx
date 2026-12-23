@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
+import { Icon } from '../Icon';
+import { SURESH_UPI, copyText } from '../../demo';
 
 interface SplitBillModalProps {
   isOpen: boolean;
   onClose: () => void;
   totalAmount: number;
+  onShowToast: (message: string) => void;
 }
 
 export const SplitBillModal: React.FC<SplitBillModalProps> = ({
   isOpen,
   onClose,
   totalAmount,
+  onShowToast,
 }) => {
   const [peopleCount, setPeopleCount] = useState<number>(3);
   const [splitEqually, setSplitEqually] = useState<boolean>(true);
@@ -19,21 +23,22 @@ export const SplitBillModal: React.FC<SplitBillModalProps> = ({
   const perPerson = Math.round(totalAmount / peopleCount);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
       <div className="bg-white rounded-t-3xl p-5 shadow-2xl w-full max-w-lg mx-auto pb-safe">
         <div className="flex items-center justify-between pb-3 border-b border-[#e6eeff]">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[#eff4ff] text-[#470085] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">call_split</span>
+              <Icon name="call_split" className="text-[18px]" />
             </div>
-            <h3 className="text-base font-bold text-[#121c2a]">Split UPI Bill</h3>
+            <h3 className="text-base font-bold text-[#121c2a]">Split the bill</h3>
           </div>
           <button
             type="button"
-            className="w-8 h-8 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a]"
+            aria-label="Close"
+            className="w-10 h-10 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a]"
             onClick={onClose}
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <Icon name="close" className="text-[18px]" />
           </button>
         </div>
 
@@ -73,16 +78,18 @@ export const SplitBillModal: React.FC<SplitBillModalProps> = ({
           </div>
           <button
             type="button"
-            onClick={() => {
-              navigator.clipboard?.writeText(
-                `Hey! Split ₹${perPerson} for PhonePe transaction of ₹${totalAmount}. Pay via UPI: suresh.k@okhdfcbank`
+            onClick={async () => {
+              onShowToast(
+                await copyText(
+                  `Demo message from a design prototype, please do not pay. Your share of ₹${totalAmount} is ₹${perPerson}, to ${SURESH_UPI}.`,
+                  'Demo message copied'
+                )
               );
-              alert('Split payment invite link copied to clipboard!');
               onClose();
             }}
             className="px-4 py-2 rounded-full bg-[#006c49] text-white text-xs font-bold shadow-sm active:scale-95"
           >
-            Copy Invite
+            Copy message
           </button>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Icon } from '../Icon';
 
 interface UpiPinModalProps {
   isOpen: boolean;
@@ -50,38 +51,34 @@ export const UpiPinModal: React.FC<UpiPinModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end bg-[#27313f]/70 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-[#27313f]/70 backdrop-blur-sm animate-fadeIn">
       <div className="w-full max-w-lg mx-auto bg-white rounded-t-3xl shadow-2xl overflow-hidden pb-safe">
         {/* UPI Standard Header */}
         <div className="bg-[#121c2a] text-white px-5 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-widest font-bold text-[#6cf8bb]">
-              NPCI • UPI
-            </span>
+            <span className="text-[13px] font-bold text-[#6cf8bb]">UPI PIN</span>
             <span className="text-white/40">|</span>
-            <span className="text-xs text-white/80 font-medium">Axis Bank •••• 9012</span>
+            <span className="text-[13px] text-white/80 font-medium">Axis Bank •••• 9012</span>
           </div>
           <button
             type="button"
+            aria-label="Close"
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <Icon name="close" className="text-[20px]" />
           </button>
         </div>
 
         {/* Transaction Summary Header */}
         <div className="p-5 text-center bg-[#f8f9ff] border-b border-[#e6eeff]">
-          <p className="text-xs text-[#4b4452] uppercase tracking-wide font-medium">
-            Returning funds to
-          </p>
+          <p className="text-[13px] text-[#4b4452]">Returning to</p>
           <h3 className="text-lg font-bold text-[#121c2a] mt-0.5">{recipientName}</h3>
           <div className="text-3xl font-extrabold text-[#470085] mt-1">
             ₹{amount.toLocaleString('en-IN')}
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6cf8bb]/30 text-[#00714d] text-xs font-semibold mt-2">
-            <span className="material-symbols-outlined text-[15px]">verified_user</span>
-            Zero Platform Fee • Safe Direct Reversal
+            Demo: any 4 digits will work
           </div>
         </div>
 
@@ -96,9 +93,7 @@ export const UpiPinModal: React.FC<UpiPinModalProps> = ({
               onClick={() => setShowPin(!showPin)}
               className="text-xs text-[#470085] font-semibold flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-[16px]">
-                {showPin ? 'visibility_off' : 'visibility'}
-              </span>
+              <Icon name={showPin ? 'visibility_off' : 'visibility'} className="text-[16px]" />
               {showPin ? 'Hide' : 'Show'}
             </button>
           </div>
@@ -140,10 +135,11 @@ export const UpiPinModal: React.FC<UpiPinModalProps> = ({
             ))}
             <button
               type="button"
+              aria-label="Delete last digit"
               onClick={handleDelete}
               className="h-12 rounded-xl bg-[#eff4ff] hover:bg-[#dee9fc] active:scale-95 text-sm font-medium text-[#4b4452] flex items-center justify-center transition-all"
             >
-              <span className="material-symbols-outlined text-[20px]">backspace</span>
+              <Icon name="backspace" className="text-[20px]" />
             </button>
             <button
               type="button"
@@ -154,14 +150,15 @@ export const UpiPinModal: React.FC<UpiPinModalProps> = ({
             </button>
             <button
               type="button"
+              aria-label="Confirm PIN"
               onClick={handleSubmit}
               disabled={isSubmitting || pin.length < 4}
               className="h-12 rounded-xl bg-[#006c49] hover:bg-[#005236] disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-white flex items-center justify-center shadow-md transition-all"
             >
               {isSubmitting ? (
-                <span className="material-symbols-outlined text-[20px] animate-spin">refresh</span>
+                <Icon name="refresh" className="text-[20px] animate-spin" />
               ) : (
-                <span className="material-symbols-outlined text-[22px]">check</span>
+                <Icon name="check" className="text-[22px]" />
               )}
             </button>
           </div>

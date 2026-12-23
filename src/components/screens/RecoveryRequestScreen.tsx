@@ -1,318 +1,161 @@
 import React, { useState } from 'react';
-import { ScreenTab } from '../../types';
+import { CaseState, RAMESH_UPI, when } from '../../demo';
+import { Icon } from '../Icon';
 
-interface RecoveryRequestScreenProps {
-  onNavigate: (tab: ScreenTab) => void;
-  onShowToast: (message: string) => void;
+interface Props {
+  caseState: CaseState;
+  paidAt: Date;
+  note: string;
+  onNoteChange: (note: string) => void;
+  onSend: () => void;
+  onSeeCase: () => void;
+  onBackToReceipt: () => void;
 }
 
-export const RecoveryRequestScreen: React.FC<RecoveryRequestScreenProps> = ({
-  onNavigate,
-  onShowToast,
+const REASONS = [
+  { id: 'typo', title: 'I typed the wrong UPI ID', icon: 'keyboard' },
+  { id: 'contact', title: 'I picked the wrong contact', icon: 'contacts' },
+  { id: 'twice', title: 'I paid twice', icon: 'content_copy' },
+  { id: 'scam', title: 'This was a scam', icon: 'warning' },
+];
+
+const MAIN_BUTTON =
+  'w-full h-12 text-white rounded-full text-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-99 transition-all bg-[#470085] hover:bg-[#5f259f]';
+
+export const RecoveryRequestScreen: React.FC<Props> = ({
+  caseState,
+  paidAt,
+  note,
+  onNoteChange,
+  onSend,
+  onSeeCase,
+  onBackToReceipt,
 }) => {
-  const [selectedReason, setSelectedReason] = useState<string>('typo');
-  const [note, setNote] = useState<string>(
-    'Hi Ramesh, I mistakenly sent ₹4,500 to your UPI ID instead of another contact. Please return it via PhonePe Easy Return.'
-  );
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [reason, setReason] = useState('typo');
+  const [sending, setSending] = useState(false);
+  const isScam = reason === 'scam';
 
-  const reasons = [
-    {
-      id: 'typo',
-      title: 'Typo in recipient UPI ID',
-      desc: 'Misspelled VPA or phone digit',
-      icon: 'spellcheck',
-    },
-    {
-      id: 'wrong_contact',
-      title: 'Sent to wrong contact',
-      desc: 'Picked unintended payee from book',
-      icon: 'contacts',
-    },
-    {
-      id: 'duplicate',
-      title: 'Duplicate transfer',
-      desc: 'Debited twice during slow network',
-      icon: 'content_copy',
-    },
-  ];
+  // PRD AC-1.5: one open case per payment
+  if (caseState !== 'none' && !sending) {
+    return (
+      <div className="px-4 pt-1">
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#e6eeff] text-center">
+          <Icon name="assignment_turned_in" className="text-[34px] text-[#470085]" />
+          <h2 className="text-base font-bold mt-2">You already have a case for this payment</h2>
+          <p className="text-[13px] text-[#4b4452] mt-1 leading-relaxed">Each payment can have one open case, so Ramesh isn't asked twice.</p>
+          <button type="button" onClick={onSeeCase} className={`${MAIN_BUTTON} mt-4`}>
+            See your case
+          </button>
+        </div>
+      </div>
+    );
+  }
 
-  const handleSubmit = () => {
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      onShowToast('Recovery ticket REC-884920 registered with Axis Bank');
-      setTimeout(() => {
-        onNavigate('live-recovery-tracker');
-      }, 1000);
-    }, 1100);
+  const send = () => {
+    setSending(true);
+    setTimeout(onSend, 900);
   };
 
   return (
-    <div className="flex flex-col w-full pb-32">
+    <div className="flex flex-col w-full pb-24">
       <div className="px-4 pt-1 flex flex-col gap-3">
-        {/* Top Alert Card: Safety & Auto-fill Guarantee */}
-        <div className="w-full bg-[#eff4ff] rounded-2xl p-3.5 shadow-xs border border-[#d9e3f6]/60 flex items-start gap-3">
-          <div className="w-9 h-9 rounded-full bg-[#470085]/10 flex items-center justify-center flex-shrink-0 text-[#470085] mt-0.5">
-            <span
-              className="material-symbols-outlined text-[19px]"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              shield_person
-            </span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] uppercase tracking-wider text-[#470085] font-bold">
-                Auto-Linked Txn
-              </span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#470085]/40" />
-              <span className="text-xs text-[#4b4452] font-semibold">#429188201948</span>
-            </div>
-            <p className="text-xs text-[#121c2a] mt-1 leading-snug">
-              Auto-filled from Txn #429188201948. We will notify recipient's bank and send an
-              instant Easy-Return prompt.
-            </p>
-          </div>
-        </div>
-
-        {/* Golden Window Badge */}
-        <div className="w-full bg-[#6cf8bb]/20 rounded-2xl p-3.5 shadow-xs border border-[#006c49]/20 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-[#6cf8bb] flex items-center justify-center text-[#002113] flex-shrink-0">
-            <span
-              className="material-symbols-outlined text-[18px]"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              verified
-            </span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm text-[#121c2a] font-semibold flex items-center gap-1.5 flex-wrap">
-              Within 24-hr Golden Window
-              <span className="bg-[#6ffbbe] text-[#002113] text-[10px] px-2 py-0.5 rounded-full font-bold">
-                94% Success
-              </span>
-            </p>
-            <p className="text-xs text-[#006c49] font-medium">
-              Verified: High recovery probability for fast dispute routing
-            </p>
-          </div>
-        </div>
-
-        {/* Transaction Summary Card */}
-        <div className="w-full bg-white rounded-2xl p-4 shadow-sm border border-[#e6eeff] flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-[#4b4452] uppercase tracking-wide font-medium">
-              Amount to Recover
-            </span>
-            <span className="bg-[#eff4ff] text-[#4b4452] text-[11px] px-2.5 py-0.5 rounded-full font-medium">
-              UPI Instant
-            </span>
-          </div>
-          <div className="flex items-baseline gap-1 font-currency">
-            <span className="text-3xl text-[#470085] font-extrabold tracking-tight">₹4,500</span>
-            <span className="text-sm text-[#4b4452] font-semibold">.00</span>
-          </div>
-          <div className="w-full h-px bg-[#d9e3f6]/40" />
-
-          {/* Recipient Detail */}
-          <div className="flex items-center gap-3">
-            <div className="relative w-11 h-11 rounded-full bg-[#dee9fc] flex items-center justify-center text-[#470085] text-base font-bold flex-shrink-0">
+        <div className="w-full bg-white rounded-2xl p-4 shadow-sm border border-[#e6eeff]">
+          <p className="text-[12px] text-[#4b4452] font-medium">Filled in from your payment</p>
+          <p className="text-3xl text-[#470085] font-extrabold tracking-tight font-currency mt-1">₹4,500</p>
+          <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[#e6eeff]">
+            <div className="w-11 h-11 rounded-full bg-[#eedbff] flex items-center justify-center text-[#470085] font-bold flex-shrink-0">
               RK
-              <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-white shadow-xs flex items-center justify-center">
-                <span
-                  className="material-symbols-outlined text-[11px] text-[#470085]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  sync_alt
-                </span>
-              </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h2 className="text-sm text-[#121c2a] font-bold truncate">Ramesh Kumar</h2>
-                <span
-                  className="material-symbols-outlined text-[15px] text-[#006c49]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                  title="Verified Recipient"
-                >
-                  check_circle
-                </span>
-              </div>
-              <p className="text-xs text-[#4b4452] truncate">ramesh.k98@okaxis</p>
-            </div>
-          </div>
-
-          {/* Bank & Timestamp Grid */}
-          <div className="grid grid-cols-2 gap-2 bg-[#eff4ff] p-3 rounded-xl border border-[#d9e3f6]/50">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[11px] text-[#4b4452]">Debited Account</span>
-              <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px] text-[#470085]">
-                  account_balance
-                </span>
-                <span className="text-xs text-[#121c2a] font-semibold truncate">
-                  HDFC •••• 4821
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[11px] text-[#4b4452]">Timestamp</span>
-              <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px] text-[#4b4452]">
-                  schedule
-                </span>
-                <span className="text-xs text-[#121c2a] font-semibold truncate">
-                  24 Oct, 02:45 PM
-                </span>
-              </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold">Ramesh Kumar</p>
+              <p className="text-[13px] text-[#4b4452] break-all">{RAMESH_UPI}</p>
+              <p className="text-[13px] text-[#4b4452]">{when(paidAt)}</p>
             </div>
           </div>
         </div>
 
-        {/* Reason for Recovery Form Section */}
-        <div className="w-full bg-white rounded-2xl p-4 shadow-sm border border-[#e6eeff] flex flex-col gap-3">
-          <div>
-            <h3 className="text-sm text-[#121c2a] font-bold">Select Reason</h3>
-            <p className="text-xs text-[#4b4452] mt-0.5">
-              Helps recipient understand the genuine error
-            </p>
-          </div>
-
+        <fieldset className="w-full bg-white rounded-2xl p-4 shadow-sm border border-[#e6eeff]">
+          <legend className="sr-only">What happened?</legend>
+          <h2 className="text-sm font-bold mb-3">What happened?</h2>
           <div className="flex flex-col gap-2">
-            {reasons.map((r) => {
-              const isSelected = selectedReason === r.id;
+            {REASONS.map((r) => {
+              const on = reason === r.id;
               return (
                 <label
                   key={r.id}
-                  onClick={() => setSelectedReason(r.id)}
-                  className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border ${
-                    isSelected
-                      ? 'bg-[#eedbff]/30 border-[#470085]'
-                      : 'bg-[#eff4ff] border-transparent hover:bg-[#e6eeff]'
+                  className={`flex items-center gap-3 px-3 min-h-12 rounded-xl cursor-pointer transition-all border ${
+                    on ? 'bg-[#eedbff]/30 border-[#470085]' : 'bg-[#eff4ff] border-transparent hover:bg-[#e6eeff]'
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div
-                      className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                        isSelected
-                          ? 'bg-[#470085]/10 text-[#470085]'
-                          : 'bg-[#dee9fc] text-[#121c2a]'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        {r.icon}
-                      </span>
-                    </div>
-                    <div className="flex flex-col min-w-0">
-                      <span
-                        className={`text-xs font-bold truncate ${
-                          isSelected ? 'text-[#121c2a]' : 'text-[#121c2a]'
-                        }`}
-                      >
-                        {r.title}
-                      </span>
-                      <span className="text-[11px] text-[#4b4452] truncate">
-                        {r.desc}
-                      </span>
-                    </div>
-                  </div>
+                  <Icon name={r.icon} className={`text-[20px] ${on ? 'text-[#470085]' : 'text-[#4b4452]'}`} />
+                  <span className="text-[13px] font-semibold flex-1">{r.title}</span>
                   <input
                     type="radio"
                     name="recovery_reason"
-                    checked={isSelected}
-                    onChange={() => setSelectedReason(r.id)}
-                    className="accent-[#470085] w-4 h-4 flex-shrink-0 ml-2"
+                    checked={on}
+                    onChange={() => setReason(r.id)}
+                    className="accent-[#470085] w-4 h-4 flex-shrink-0"
                   />
                 </label>
               );
             })}
           </div>
+        </fieldset>
 
-          {/* Note To Recipient */}
-          <div className="flex flex-col gap-1.5 mt-1">
-            <div className="flex items-center justify-between">
-              <label htmlFor="recovery-note" className="text-xs text-[#121c2a] font-semibold">
-                Note to Ramesh (Optional)
-              </label>
-              <span className="text-[11px] text-[#4b4452]" id="note-char-count">
-                {note.length}/200
-              </span>
-            </div>
-            <div className="relative bg-[#eff4ff] rounded-xl p-3 border border-[#d9e3f6]/60 focus-within:bg-white focus-within:border-[#470085] focus-within:shadow-xs transition-all">
+        {isScam ? (
+          /* PRD AC-1.4: a scam never becomes a return request */
+          <div className="w-full bg-[#ffddb8] rounded-2xl p-4 border border-[#ffb95f]/50" role="status">
+            <h2 className="text-sm font-bold text-[#2a1700]">Report it as fraud instead</h2>
+            <p className="text-[13px] text-[#4a2d00] mt-1 leading-relaxed">
+              Call the national cyber fraud helpline on 1930, or report it at cybercrime.gov.in. The first hour matters most.
+              We won't send a message to the person who cheated you.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="w-full bg-white rounded-2xl p-4 shadow-sm border border-[#e6eeff]">
+              <div className="flex items-center justify-between mb-2">
+                <label htmlFor="recovery-note" className="text-sm font-bold">
+                  Message to Ramesh
+                </label>
+                <span className="text-[12px] text-[#4b4452]">{note.length}/200</span>
+              </div>
               <textarea
                 id="recovery-note"
                 maxLength={200}
                 rows={3}
                 value={note}
-                onChange={(e) => setNote(e.target.value)}
-                className="w-full bg-transparent resize-none text-xs text-[#121c2a] outline-none leading-relaxed"
+                onChange={(e) => onNoteChange(e.target.value)}
+                className="w-full bg-[#eff4ff] rounded-xl p-3 border border-[#d9e3f6] focus:bg-white focus:border-[#470085] resize-none text-[14px] outline-none leading-relaxed"
               />
-              <div className="flex items-center gap-1.5 pt-1 text-[#470085]">
-                <span className="material-symbols-outlined text-[14px]">bolt</span>
-                <span className="text-[11px] font-semibold">
-                  Includes secure single-tap reversal link
-                </span>
-              </div>
             </div>
-          </div>
-        </div>
-
-        {/* Regulatory Notice Card */}
-        <div className="w-full bg-[#dee9fc]/40 rounded-xl p-3 flex items-start gap-2.5 mb-2 border border-[#d9e3f6]/50">
-          <span className="material-symbols-outlined text-[18px] text-[#4b4452] flex-shrink-0 mt-0.5">
-            policy
-          </span>
-          <p className="text-xs text-[#4b4452] leading-relaxed">
-            Under RBI guidelines, recipient's bank will be officially notified. Both parties will be
-            updated on the live tracker.
-          </p>
-        </div>
+            <div className="w-full bg-[#eff4ff] rounded-xl p-3 flex items-start gap-2.5 border border-[#d9e3f6]/60">
+              <Icon name="lock" className="text-[19px] text-[#470085] mt-0.5" />
+              <p className="text-[13px] text-[#4b4452] leading-relaxed">
+                Ramesh sees the amount, your first name, the date and this message. He never sees your phone number or bank details.
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
-      {/* Sticky Bottom Confirmation Bar */}
-      <div className="fixed bottom-16 left-0 right-0 mx-auto max-w-[440px] z-30 bg-[#f8f9ff]/95 backdrop-blur-md px-4 py-3 shadow-[0_-4px_20px_rgba(71,0,133,0.06)] border-t border-[#e6eeff]">
-        <div className="w-full max-w-lg mx-auto flex flex-col gap-2">
-          <button
-            type="button"
-            id="confirm-recovery-btn"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-            className={`w-full h-12 text-white rounded-full text-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-99 transition-all ${
-              isSuccess
-                ? 'bg-[#006c49]'
-                : 'bg-[#470085] hover:bg-[#5f259f]'
-            }`}
-          >
-            {isSubmitting ? (
+      <div className="fixed bottom-16 left-0 right-0 mx-auto max-w-[440px] z-30 bg-[#f8f9ff]/95 backdrop-blur-md px-4 py-3 border-t border-[#e6eeff]">
+        {isScam ? (
+          <button type="button" onClick={onBackToReceipt} className={MAIN_BUTTON}>
+            Back to the receipt
+          </button>
+        ) : (
+          <button type="button" id="confirm-recovery-btn" onClick={send} disabled={sending} className={MAIN_BUTTON}>
+            {sending ? (
               <>
                 <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                <span>Initiating Recovery Ticket...</span>
-              </>
-            ) : isSuccess ? (
-              <>
-                <span className="material-symbols-outlined text-[20px]">check_circle</span>
-                <span>Recovery Request Sent</span>
+                Sending…
               </>
             ) : (
-              <>
-                <span className="material-symbols-outlined text-[20px]">
-                  send_time_extension
-                </span>
-                <span>Confirm &amp; Send Recovery Request</span>
-              </>
+              'Send request to Ramesh'
             )}
           </button>
-          <div className="flex items-center justify-center gap-2 text-[#4b4452]">
-            <span className="material-symbols-outlined text-[14px] text-[#006c49]">timer</span>
-            <span className="text-[11px] font-medium">Under 10 seconds execution</span>
-            <span className="inline-block w-1 h-1 rounded-full bg-[#cdc3d4]" />
-            <span className="material-symbols-outlined text-[14px] text-[#470085]">gavel</span>
-            <span className="text-[11px] font-medium">DPDP Act Compliant</span>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

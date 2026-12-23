@@ -1,9 +1,11 @@
 import React from 'react';
+import { copyText } from '../../demo';
+import { Icon } from '../Icon';
 
 interface ShareModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onCopied: () => void;
+  onShowToast: (message: string) => void;
   amount: number;
   recipientName: string;
   utr: string;
@@ -12,37 +14,37 @@ interface ShareModalProps {
 export const ShareModal: React.FC<ShareModalProps> = ({
   isOpen,
   onClose,
-  onCopied,
+  onShowToast,
   amount,
   recipientName,
   utr,
 }) => {
   if (!isOpen) return null;
 
-  const shareText = `PhonePe UPI Payment Receipt\nPaid: ₹${amount}\nTo: ${recipientName}\nUTR: ${utr}\nStatus: Successful`;
+  const shareText = `DEMO from a design prototype. This is not a real payment.\nAmount: ₹${amount}\nTo: ${recipientName}\nUTR: ${utr}`;
 
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(shareText);
-    onCopied();
+  const handleCopy = async () => {
+    onShowToast(await copyText(shareText, 'Demo receipt copied'));
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
       <div className="bg-white rounded-t-3xl p-5 shadow-2xl w-full max-w-lg mx-auto pb-safe">
         <div className="flex items-center justify-between pb-3 border-b border-[#e6eeff]">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[#eff4ff] text-[#470085] flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">share</span>
+              <Icon name="share" className="text-[18px]" />
             </div>
             <h3 className="text-base font-bold text-[#121c2a]">Share Receipt</h3>
           </div>
           <button
             type="button"
-            className="w-8 h-8 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a]"
+            aria-label="Close"
+            className="w-10 h-10 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a]"
             onClick={onClose}
           >
-            <span className="material-symbols-outlined text-[18px]">close</span>
+            <Icon name="close" className="text-[18px]" />
           </button>
         </div>
 
@@ -53,7 +55,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#eff4ff] hover:bg-[#dee9fc] active:scale-95 transition-all text-center"
           >
             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#470085] shadow-xs">
-              <span className="material-symbols-outlined text-[20px]">content_copy</span>
+              <Icon name="content_copy" className="text-[20px]" />
             </div>
             <span className="text-xs font-semibold text-[#121c2a]">Copy Text</span>
           </button>
@@ -67,7 +69,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#eff4ff] hover:bg-[#dee9fc] active:scale-95 transition-all text-center"
           >
             <div className="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-xs">
-              <span className="material-symbols-outlined text-[20px]">chat</span>
+              <Icon name="chat" className="text-[20px]" />
             </div>
             <span className="text-xs font-semibold text-[#121c2a]">WhatsApp</span>
           </button>
@@ -81,7 +83,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#eff4ff] hover:bg-[#dee9fc] active:scale-95 transition-all text-center"
           >
             <div className="w-10 h-10 rounded-full bg-[#5f259f] flex items-center justify-center text-white shadow-xs">
-              <span className="material-symbols-outlined text-[20px]">sms</span>
+              <Icon name="sms" className="text-[20px]" />
             </div>
             <span className="text-xs font-semibold text-[#121c2a]">Messages</span>
           </button>
@@ -89,13 +91,13 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           <button
             type="button"
             onClick={() => {
-              alert('Downloading official PhonePe signed PDF receipt...');
+              onShowToast('Demo only: no file is made');
               onClose();
             }}
             className="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-[#eff4ff] hover:bg-[#dee9fc] active:scale-95 transition-all text-center"
           >
             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#ba1a1a] shadow-xs">
-              <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+              <Icon name="picture_as_pdf" className="text-[20px]" />
             </div>
             <span className="text-xs font-semibold text-[#121c2a]">PDF Receipt</span>
           </button>
