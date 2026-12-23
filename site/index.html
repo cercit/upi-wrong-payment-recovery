@@ -9,39 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #17162a; --muted: #55536b; --bg: #fbfaf7; --card: #ffffff; --line: #ebe7f3;
+    --ink: #17162a; --muted: #55536b; --bg: #f6f7fa; --card: #ffffff; --line: #ebe7f3;
     --pur: #6b2fd6; --pur-bg: #f0eafc; --red: #e5484d; --red-bg: #fdecee;
     --yel-bg: #fff6dc; --blu: #2f7fe0; --blu-bg: #e8f1fd; --grn: #25a55f; --grn-bg: #e6f6ec;
     --hl: #ffd94d;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ink: #f1eff8; --muted: #b3afc6; --bg: #121120; --card: #1c1a2e; --line: #2d2a44;
+  :root[data-theme="dark"] {
+      --pur: #b79bff; --ink: #f1eff8; --muted: #b3afc6; --bg: #0a0a0f; --card: #13141c; --line: #30323e;
       --pur-bg: #2a2145; --red-bg: #3a1f26; --yel-bg: #3a321a; --blu-bg: #1b2a44; --grn-bg: #1b3326; --hl: #8a6d00;
-    }
-  }
+    color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Inter, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  body { font-family: "DM Sans", Inter, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
   a { color: var(--pur); }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
   .hand { font-family: Caveat, "Segoe Print", cursive; }
   mark { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); color: inherit; padding: 0 3px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; gap: 22px; height: 60px; overflow-x: auto; }
-  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; white-space: nowrap; text-decoration: none; color: var(--ink); }
-  nav .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--pur); color: #ffd94d; display: grid; place-items: center; font-weight: 800; }
-  nav a.l { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
-  nav a.l:hover { color: var(--ink); }
-  nav .links { display: contents; }
-  nav .menu-btn { display: none; margin-left: auto; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 14px; cursor: pointer; align-items: center; gap: 8px; }
   @media (max-width: 900px) {
-    nav .wrap { overflow: visible; gap: 12px; }
-    nav .menu-btn { display: inline-flex; }
-    nav .links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 20px 12px; box-shadow: 0 10px 20px rgba(0,0,0,.08); }
-    nav.open .links { display: flex; }
-    nav a.l { font-size: 16px; min-height: 48px; border-bottom: 1px solid var(--line); }
-    nav a.l:last-child { border-bottom: 0; }
   }
   .more { display: inline-block; padding: 10px 0; }
 
@@ -55,7 +39,7 @@
   .btn.ghost { color: var(--pur); background: transparent; }
   .note { display: inline-block; background: #fff4c4; color: #3d3b52; padding: 10px 16px; font-size: 24px; transform: rotate(-1.5deg); margin-top: 28px; box-shadow: 0 5px 12px rgba(0,0,0,.08); }
 
-  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 0; }
   h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.01em; margin-bottom: 18px; }
   h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
   p + p { margin-top: 10px; }
@@ -103,6 +87,7 @@
   .shots img { border-radius: 22px; max-width: 100%; height: auto; }
   footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
   @media (max-width: 600px) { header.hero { padding-top: 40px; } .card { padding: 18px; } }
+  [data-theme="dark"] .tabs button[aria-selected="true"], [data-theme="dark"] th, [data-theme="dark"] .P { color: #14110a; } /* the lighter purple needs dark words */
 </style>
 <link rel="canonical" href="https://samsm.vercel.app/upi-wrong-payment-recovery/">
 <meta property="og:url" content="https://samsm.vercel.app/upi-wrong-payment-recovery/">
@@ -111,27 +96,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#webpage","url":"https://samsm.vercel.app/upi-wrong-payment-recovery/","name":"UPI Recover - Wrong-UPI Payment Recovery","description":"PM case study: a wrong-UPI-payment recovery flow for PhonePe. Problem, metrics, personas, competitor research, RICE, requirements, a clickable prototype, and the PRD-to-sprint plan.","inLanguage":"en","isPartOf":{"@id":"https://samsm.vercel.app/#website"},"mainEntity":{"@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#article"},"breadcrumb":{"@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#breadcrumb"}},{"@type":"Article","@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#article","mainEntityOfPage":{"@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#webpage"},"headline":"UPI Recover: Wrong-UPI Payment Recovery","description":"A product concept that lets a PhonePe user start recovery in one tap, lets the recipient return the money in one tap, and shows both of them exactly where the case stands.","inLanguage":"en","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"about":["Wrong UPI payment recovery","Product management case study","PRD and sprint planning"],"sameAs":["https://github.com/cercit/upi-wrong-payment-recovery"]},{"@type":"BreadcrumbList","@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"UPI Recover","item":"https://samsm.vercel.app/upi-wrong-payment-recovery/"}]}]}</script>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#top"><span class="mark">₹</span>UPI Recover</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu <span aria-hidden="true">☰</span></button>
-  <div class="links" id="navlinks">
-  <a class="l" href="#problem">Problem</a>
-  <a class="l" href="#users">Users</a>
-  <a class="l" href="#research">Research</a>
-  <a class="l" href="#solution">Solution</a>
-  <a class="l" href="#requirements">Requirements</a>
-  <a class="l" href="#screens">Screens</a>
-  <a class="l" href="#sprint">Sprint plan</a>
-  <a class="l" href="app/">Prototype</a>
-  </div>
-</div></nav>
+<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="upi"></script>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="eyebrow">PM case study · PhonePe · Wrong-UPI payment recovery</div>
   <h1>UPI Recover: a PM case study on getting back a <mark>wrong UPI payment</mark></h1>
   <p class="lede">A product concept that lets a PhonePe user start recovery in one tap, lets the recipient return the money in one tap, and shows both of them exactly where the case stands.</p>
   <div class="ctas">
-    <a class="btn primary" href="app/">▶ Try the prototype</a>
+    <a class="btn primary main-action" href="app/">▶ Try the prototype</a>
     <a class="btn ghost" href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/PRD.md">Read the PRD</a>
     <a class="btn ghost" href="#sprint">See the sprint plan</a>
     <a class="btn ghost" href="https://github.com/cercit/upi-wrong-payment-recovery">View on GitHub</a>
@@ -282,21 +254,8 @@
   <p style="margin-top:18px"><a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/tree/main/sprint-planning">Stories, acceptance criteria, sizing and learnings on GitHub →</a></p>
 </div></section>
 
-<footer><div class="wrap">
-  <p>Portfolio case study by <a href="https://samsm.vercel.app/">Sameer Mittimani</a>. A product concept, not affiliated with or endorsed by PhonePe. Personas, quotes and data are illustrative. The "UPI Recover" mark is a concept, not an official logo.</p>
-</div></footer>
 
 <script>
-  (function () {
-    var nav = document.querySelector('nav'), btn = nav.querySelector('.menu-btn');
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.querySelectorAll('.links a').forEach(function (a) {
-      a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
-    });
-  })();
   document.querySelectorAll('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
