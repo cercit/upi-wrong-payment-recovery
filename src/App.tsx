@@ -86,45 +86,52 @@ export default function App() {
     go('transaction-receipt');
   };
 
+  const step = STEPS.findIndex(([tab]) => tab === currentTab);
+
   return (
-    <div className="min-h-screen bg-[#edf2f7] flex flex-col justify-start items-center">
+    <div className="min-h-screen flex flex-col items-center">
       {/* Step switcher on larger screens */}
-      <aside aria-label="Demo steps" className="hidden lg:flex w-full bg-[#121c2a] text-white px-6 py-2.5 items-center justify-between text-xs border-b border-white/10 z-50">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#6ffbbe]">UPI Recover, a concept demo</span>
-          <span className="text-white/40">|</span>
-          <span className="text-white/80">Both sides of one wrong payment. No real money moves.</span>
+      <aside aria-label="Demo steps" className="hidden lg:flex w-[min(1240px,calc(100%-96px))] pt-5 items-center justify-between gap-8">
+        <div className="text-[15px] leading-snug">
+          <span className="font-bold">UPI Recover, a concept demo</span>
+          <span className="sr-only">|</span>
+          <span className="a-label block">Both sides of one wrong payment. No real money moves.</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-white/60">Go to:</span>
-          {STEPS.map(([tab, label]) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => go(tab)}
-              className={`px-2.5 py-1 rounded-md transition-colors ${
-                currentTab === tab ? 'bg-[#5f259f] text-white font-bold' : 'bg-white/10 hover:bg-white/20 text-white/80'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="flex items-center gap-4">
+          <span className="a-label whitespace-nowrap">Go to:</span>
+          <div className="a-track w-[610px] !h-[50px]">
+            <span className="a-knob" style={{ transform: `translateX(${step * 100}%)` }} aria-hidden="true" />
+            {STEPS.map(([tab, label]) => (
+              <button
+                key={tab}
+                type="button"
+                aria-current={currentTab === tab ? 'step' : undefined}
+                onClick={() => go(tab)}
+                className="text-[15px] font-semibold tracking-tight whitespace-nowrap"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       </aside>
 
-      <div className="w-full max-w-[440px] min-h-screen bg-[#f8f9ff] text-[#121c2a] flex flex-col relative shadow-2xl border-x border-[#d9e3f6]/60">
-        <Header
-          title={TITLES[currentTab]}
-          showBack={currentTab === 'recovery-request' || currentTab === 'easy-return'}
-          onBack={() => go(currentTab === 'easy-return' ? 'live-recovery-tracker' : 'transaction-receipt')}
-          onHelpClick={() => setIsSupportOpen(true)}
-          initials={currentTab === 'easy-return' ? 'RK' : 'SK'}
-          onProfileClick={() =>
-            setToastMessage(`Signed in as ${currentTab === 'easy-return' ? 'Ramesh' : 'Suresh'} Kumar, a demo user`)
-          }
-        />
+      <div className="a-shell">
+        <div className="a-top">
+          <Header
+            title={TITLES[currentTab]}
+            showBack={currentTab === 'recovery-request' || currentTab === 'easy-return'}
+            onBack={() => go(currentTab === 'easy-return' ? 'live-recovery-tracker' : 'transaction-receipt')}
+            onHelpClick={() => setIsSupportOpen(true)}
+            initials={currentTab === 'easy-return' ? 'RK' : 'SK'}
+            onProfileClick={() =>
+              setToastMessage(`Signed in as ${currentTab === 'easy-return' ? 'Ramesh' : 'Suresh'} Kumar, a demo user`)
+            }
+          />
+          <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
+        </div>
 
-        <main className="flex-1 w-full pt-3 pb-20">
+        <main className="a-main">
           {currentTab === 'transaction-receipt' && (
             <TransactionReceiptScreen
               caseState={caseState}
@@ -177,7 +184,6 @@ export default function App() {
         </main>
 
         <BottomNav currentTab={currentTab} onTabChange={go} />
-        <Toast message={toastMessage} onDismiss={() => setToastMessage(null)} />
 
         <UpiPinModal
           isOpen={isUpiPinOpen}

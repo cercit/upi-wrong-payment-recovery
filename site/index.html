@@ -1,93 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UPI Recover: wrong UPI payment recovery case study | Sameer Mittimani</title>
-<meta name="description" content="PM case study: a wrong-UPI-payment recovery flow for PhonePe. Problem, metrics, personas, competitor research, RICE, requirements, a clickable prototype, and the PRD-to-sprint plan.">
+<title>UPI Recover: wrong UPI payment case study | Sameer Mittimani</title>
+<meta name="description" content="PM case study: a wrong-UPI-payment recovery flow for PhonePe. Problem, metrics, personas, competitors, RICE, a clickable prototype and the PRD-to-sprint plan.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='22' fill='%236b2fd6'/%3E%3Ctext x='40' y='54' text-anchor='middle' font-family='Arial' font-size='40' font-weight='800' fill='%23ffd94d'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<script defer src="https://samsm.vercel.app/assets/soft.js?v=51"></script>
 <style>
-  :root {
-    --ink: #17162a; --muted: #55536b; --bg: #f6f7fa; --card: #ffffff; --line: #ebe7f3;
-    --pur: #6b2fd6; --pur-bg: #f0eafc; --red: #e5484d; --red-bg: #fdecee;
-    --yel-bg: #fff6dc; --blu: #2f7fe0; --blu-bg: #e8f1fd; --grn: #25a55f; --grn-bg: #e6f6ec;
-    --hl: #ffd94d;
-  }
-  :root[data-theme="dark"] {
-      --pur: #b79bff; --ink: #f1eff8; --muted: #b3afc6; --bg: #0a0a0f; --card: #13141c; --line: #30323e;
-      --pur-bg: #2a2145; --red-bg: #3a1f26; --yel-bg: #3a321a; --blu-bg: #1b2a44; --grn-bg: #1b3326; --hl: #8a6d00;
-    color-scheme: dark; }
+  /* Soft UI: colours, shadows and radii are the --s-* variables of soft.css, which also change with the theme */
+  :root { --font: "DM Sans", Arial, sans-serif; --gap: 36px; --section: 56px; }
+  @media (max-width: 1000px) { :root { --gap: 30px; --section: 46px; } }
+  @media (max-width: 700px) { :root { --gap: 24px; --section: 36px; } }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "DM Sans", Inter, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
-  a { color: var(--pur); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  .hand { font-family: Caveat, "Segoe Print", cursive; }
-  mark { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); color: inherit; padding: 0 3px; }
+  body { font: 400 18px/1.62 var(--font); color: var(--s-ink-2); background: var(--s-bg); -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
+  @media (max-width: 1000px) { .wrap { width: calc(100% - 56px); } }
+  @media (max-width: 700px) { .wrap { width: calc(100% - 36px); } body { font-size: 17px; } }
+  a { color: inherit; }
+  b { font-weight: 700; color: var(--s-ink); }
+  :focus-visible { outline: var(--s-focus); outline-offset: 3px; }
 
-  @media (max-width: 900px) {
-  }
-  .more { display: inline-block; padding: 10px 0; }
+  /* Words lie flat on the surface */
+  h1, h2, h3 { font-weight: 700; color: var(--s-ink); text-wrap: balance; }
+  h1 { max-width: 920px; margin: 14px 0 20px; font-size: clamp(34px, 4.2vw, 58px); letter-spacing: -.045em; line-height: 1.06; }
+  mark { background: none; color: var(--s-accent-ink); }
+  h2 { margin-bottom: 26px; font-size: clamp(31px, 3vw, 42px); letter-spacing: -.045em; line-height: 1.08; }
+  h3 { margin-bottom: 10px; font-size: 21px; letter-spacing: -.03em; line-height: 1.3; }
+  .sub { margin: 56px 0 24px; font-size: 27px; letter-spacing: -.04em; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  p + p { margin-top: 14px; }
+  .lede { max-width: 760px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; }
+  .intro { max-width: 820px; margin: -8px 0 28px; }
+  .eyebrow { font-size: 16px; line-height: 1.5; color: var(--s-label); }
+  .small { max-width: 820px; margin-top: 22px; font-size: 16px; line-height: 1.6; color: var(--s-label); }
+  .more { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--s-ink); text-decoration: underline; text-decoration-color: var(--s-off); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s ease, text-decoration-color .2s ease; }
+  .intro .more { display: inline; padding-block: 10px; }
+  .more:hover { color: var(--s-accent-ink); text-decoration-color: var(--s-accent); }
+  ul.clean { list-style: none; }
+  ul.clean li { position: relative; padding: 5px 0 5px 22px; line-height: 1.5; }
+  ul.clean li::before { content: ""; position: absolute; left: 2px; top: calc(5px + .75em - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--s-accent); }
+  ul.clean.not li::before { background: var(--s-off); }
 
-  header.hero { padding: 64px 0 40px; }
-  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pur); }
-  h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; margin: 10px 0 16px; }
-  .lede { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 760px; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid var(--pur); }
-  .btn.primary { background: var(--pur); color: #fff; }
-  .btn.ghost { color: var(--pur); background: transparent; }
-  .note { display: inline-block; background: #fff4c4; color: #3d3b52; padding: 10px 16px; font-size: 24px; transform: rotate(-1.5deg); margin-top: 28px; box-shadow: 0 5px 12px rgba(0,0,0,.08); }
+  /* Hero */
+  .hero { padding: 34px 0 var(--section); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 48px; align-items: center; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+  .note { width: fit-content; margin-top: 34px; font-size: 19px; font-weight: 500; line-height: 1.45; letter-spacing: -.015em; color: var(--s-ink); }
+  .hero .s-dial { --size: 236px; }
+  .s-dial-disc svg { width: 50%; height: 50%; }
 
-  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 0; }
-  h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.01em; margin-bottom: 18px; }
-  h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-  p + p { margin-top: 10px; }
-  .grid { display: grid; gap: 18px; }
-  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
-  .tint-red { background: var(--red-bg); border: none; } .tint-grn { background: var(--grn-bg); border: none; }
-  .tint-blu { background: var(--blu-bg); border: none; } .tint-pur { background: var(--pur-bg); border: none; } .tint-yel { background: var(--yel-bg); border: none; }
-  ul.clean { list-style: none; } ul.clean li { padding: 5px 0 5px 22px; position: relative; }
-  ul.clean li::before { content: "→"; position: absolute; left: 0; color: var(--pur); font-weight: 800; }
-  .num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-weight: 800; margin-bottom: 10px; }
-  .kpi { font-size: 22px; font-weight: 800; line-height: 1.3; }
-  .formula { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--card); border-radius: 10px; padding: 8px 12px; display: inline-block; margin-top: 10px; }
+  section { padding-block: var(--section); }
+  .grid { display: grid; gap: var(--gap); }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plain { gap: 40px 64px; }
+  .open { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--gap) 64px; }
+  .open > :first-child { padding-top: 30px; } /* its heading stands on one line with the headings in the card */
+  .grid + .grid { margin-top: 44px; }
 
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block; background: #fff; }
-  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tabs button { font: inherit; font-weight: 700; font-size: 15px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: var(--pur); color: #fff; border-color: var(--pur); }
+  /* Raised: the goals, the three parts of the product, the plan */
+  .card { padding: 30px 34px 32px; border-radius: var(--s-r-l); background: var(--s-bg); box-shadow: var(--s-up-3); }
+  .goals { display: grid; grid: auto 1fr / auto-flow minmax(0, 1fr); gap: 0 34px; }
+  .num, .letter { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--s-bg); box-shadow: var(--s-up-1); font-size: 17px; font-weight: 700; color: var(--s-accent-ink); }
+  .num { margin-bottom: 18px; }
+
+  /* Pressed in: the measures, the gap, the numbers, the tables */
+  .well { padding: 24px 28px 26px; border-radius: 28px; background: var(--s-bg); box-shadow: var(--s-in-2); }
+  .well .eyebrow { margin-bottom: 6px; color: var(--s-accent-ink); }
+  .kpi { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -.025em; color: var(--s-ink); text-wrap: pretty; }
+  /* Small facts nobody can press: words with a dot, flat on the surface */
+  .formula, .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--s-ink-2); }
+  .formula::before, .pill::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--s-accent)); }
+  .formula { margin-top: 12px; }
+  .wide { padding: 26px 32px 28px; }
+  .wide h3 { font-size: 18px; letter-spacing: -.015em; margin-bottom: 6px; color: var(--s-accent-ink); }
+  .wide p { max-width: 960px; }
+  .gap { margin-top: 44px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+  .stats b { display: block; font-size: 36px; line-height: 1.2; letter-spacing: -.045em; }
+  .stats span { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; text-wrap: balance; }
+
+  .nfr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; margin-top: 44px; }
+  .nfr div { display: flex; gap: 20px; align-items: flex-start; }
+
+  /* Pictures */
+  .tabs { margin-bottom: 28px; }
   .panel[hidden] { display: none; }
+  figcaption { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--s-label); }
+  .panel .s-window { border-radius: var(--s-r-l); }
+  .shots { display: grid; grid-template-columns: 572fr 521fr 538fr 440fr; gap: 32px; } /* the widths of the four pictures, so all end at the same height */
 
-  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; }
-  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
-  th { background: var(--pur); color: #fff; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
-  .tscroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
-  .pill { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
-  .H { background: var(--grn-bg); color: var(--grn); } .M { background: var(--yel-bg); color: #9a5b00; } .L { background: var(--red-bg); color: var(--red); }
-  .P { background: var(--pur); color: #fff; }
+  /* Tables */
+  .sheet { padding: 12px 34px 14px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  th, td { padding: 15px 16px 15px 0; text-align: left; font-size: 17px; line-height: 1.45; }
+  th { padding-block: 13px; font-size: 15px; font-weight: 500; color: var(--s-label); }
+  .sheet tbody tr { background: var(--s-groove) top / 100% 2px no-repeat; }
+  .stories th:nth-child(1) { width: 92px; }
+  .stories th:nth-child(n+3) { width: 96px; }
+  .stories td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
+  .stories td:nth-child(2) { color: var(--s-ink); }
+  .H { --dot: var(--s-ok); } .M { --dot: var(--s-warn); } .L { --dot: var(--s-bad); }
+  .P { --dot: var(--s-off); }
+  .P0 { --dot: var(--s-accent); }
 
-  .nfr { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-  .nfr div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
-  .nfr b.letter { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--pur-bg); color: var(--pur); display: grid; place-items: center; font-size: 18px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
-  .stats div { background: var(--pur-bg); border-radius: 16px; padding: 16px 18px; }
-  .stats b { display: block; font-size: 32px; font-weight: 900; color: var(--pur); line-height: 1.1; }
-  .stats span { font-size: 14px; color: var(--muted); font-weight: 600; }
-  .gantt td { padding: 8px 6px; text-align: center; font-size: 14px; }
-  .gantt td:first-child { text-align: left; white-space: nowrap; }
-  .gantt td.on { background: var(--blu-bg); }
-  .gantt td.demo { background: var(--grn-bg); color: var(--grn); font-weight: 800; }
-  .crit td:first-child { font-weight: 800; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-  .shots img { border-radius: 22px; max-width: 100%; height: auto; }
-  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  @media (max-width: 600px) { header.hero { padding-top: 40px; } .card { padding: 18px; } }
-  [data-theme="dark"] .tabs button[aria-selected="true"], [data-theme="dark"] th, [data-theme="dark"] .P { color: #14110a; } /* the lighter purple needs dark words */
+  /* The plan: a pressed track for each story, the bar is the work, the raised knob is the week it is shown */
+  .plan { padding: 26px 40px 30px; border-radius: var(--s-r-xl); }
+  .gantt, .gantt thead, .gantt tbody { display: block; }
+  .gantt tr { display: grid; grid-template-columns: 270px repeat(9, minmax(0, 1fr)); align-items: center; min-height: 54px; }
+  .gantt thead tr { min-height: 40px; }
+  .gantt td:nth-child(2) { grid-column: 2; } .gantt td:nth-child(3) { grid-column: 3; } .gantt td:nth-child(4) { grid-column: 4; } .gantt td:nth-child(5) { grid-column: 5; } .gantt td:nth-child(6) { grid-column: 6; } .gantt td:nth-child(7) { grid-column: 7; } .gantt td:nth-child(8) { grid-column: 8; } .gantt td:nth-child(9) { grid-column: 9; } .gantt td:nth-child(10) { grid-column: 10; }
+  .gantt th, .gantt td { grid-row: 1; padding: 0; text-align: center; font-size: 15px; }
+  .gantt th:first-child, .gantt td:first-child { text-align: left; }
+  .gantt td:first-child { font-size: 17px; color: var(--s-ink); }
+  .gantt td:not(:first-child) { position: relative; z-index: 1; display: grid; place-items: center; height: 32px; }
+  .gantt tbody tr::before { content: ""; grid-area: 1 / 2 / 2 / 11; height: 32px; border-radius: 999px; box-shadow: var(--s-in-1); }
+  .gantt td.on::before, .gantt td.on + td.demo::before { content: ""; position: absolute; top: 11px; bottom: 11px; left: 0; right: 0; background: var(--s-off); }
+  .gantt td:not(.on) + td.on::before { left: 11px; border-radius: 9px 0 0 9px; }
+  .gantt td.on + td.demo::before { z-index: -2; right: 50%; } /* the bar ends under the knob */
+  .gantt .crit td::before { background: var(--s-accent) !important; }
+  .gantt td.demo { font-size: 14px; color: var(--s-accent-ink); font-variant-emoji: text; }
+  .gantt td.demo::after { content: ""; position: absolute; z-index: -1; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px; border-radius: 50%; background: var(--s-face); box-shadow: var(--s-knob); }
+  .gantt .crit td:first-child { font-weight: 700; }
+
+  @media (max-width: 1000px) {
+    .hero .s-dial { --size: 170px; }
+    .hero .wrap { gap: 0 30px; }
+    .open > :first-child { padding-top: 0; }
+    .g3, .open { grid-template-columns: minmax(0, 1fr); }
+    .plain { gap: 32px; }
+    .plain.g2 { gap: 36px 44px; }
+    .features .card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; }
+    .features .num { grid-row: 1 / 3; margin: 0; }
+    .nfr, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gantt tr { grid-template-columns: 236px repeat(9, minmax(0, 1fr)); }
+    .plan { padding-inline: 28px; }
+    .stories th:nth-child(1) { width: 72px; }
+    .stories th:nth-child(n+3) { width: 74px; }
+    /* one row of screens to swipe, all the same height */
+    .shots { display: flex; gap: 24px; margin-inline: -28px; padding: 4px 28px 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 28px; }
+    .shots figure { flex: none; scroll-snap-align: start; }
+    .shots img { width: auto !important; height: min(212vw, 900px) !important; }
+  }
+  @media (max-width: 700px) {
+    .hero { padding-top: 18px; }
+    .hero .wrap { display: block; }
+    .hero .s-dial { display: none; }
+    .ctas { gap: 16px 14px; margin-top: 26px; }
+    .ctas .s-btn { min-height: 48px; padding-inline: 17px; }
+    .note { font-size: 18px; margin-top: 28px; }
+    .sub { margin: 44px 0 20px; font-size: 25px; }
+    .g2, .nfr { grid-template-columns: minmax(0, 1fr); }
+    .plain.g2, .nfr { gap: 30px; }
+    .grid + .grid, .gap, .nfr { margin-top: 32px; }
+    .card { padding: 26px 24px 28px; }
+    .goals { display: block; }
+    .goals ul + h3 { margin-top: 20px; }
+    .features .card { column-gap: 18px; }
+    .well { padding: 20px 22px 22px; border-radius: 24px; }
+    .stats { gap: 20px; }
+    .stats .well { padding: 16px 18px 18px; }
+    .stats b { font-size: 31px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, auto); }
+    .tabs button { min-height: 44px; padding: 0 6px; font-size: 15px; }
+    .panel .s-window { border-radius: var(--s-r-m); }
+    .shots { margin-inline: -18px; padding-inline: 18px; gap: 20px; scroll-padding-inline: 18px; }
+
+    /* tables become short blocks, so nothing scrolls sideways: the header words move next to the values */
+    .sheet { padding: 6px 22px 8px; }
+    .sheet table, .sheet tbody { display: block; }
+    .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sheet tbody tr { display: grid; align-items: center; gap: 10px 12px; padding: 20px 0; }
+    .sheet tbody tr:first-child { background: none; }
+    .sheet td { padding: 0; font-size: 16px; }
+    .sheet td::before { display: block; font-size: 14px; color: var(--s-label); }
+    .rice tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rice td:first-child { font-size: 18px; white-space: nowrap; }
+    .rice td:last-child { grid-area: 1 / 2; justify-self: end; }
+    .rice td:nth-child(2)::before { content: "Reach"; } .rice td:nth-child(3)::before { content: "Impact"; } .rice td:nth-child(4)::before { content: "Confidence"; } .rice td:nth-child(5)::before { content: "Effort"; }
+    .stories tbody tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stories td:nth-child(1) { grid-column: 1 / -1; margin-bottom: -8px; }
+    .stories td:nth-child(2) { grid-column: 1 / -1; font-size: 17px; }
+    .stories td:nth-child(3)::before { content: "Size"; } .stories td:nth-child(4)::before { content: "Risk"; } .stories td:nth-child(5)::before { content: "Impact"; } .stories td:nth-child(6)::before { content: "Sprint"; }
+
+    .plan { padding: 20px 20px 24px; border-radius: var(--s-r-l); }
+    .gantt tr { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .gantt tbody tr { padding: 9px 0; row-gap: 6px; }
+    .gantt th:first-child, .gantt td:first-child { grid-area: 1 / 1 / 2 / -1; }
+    .gantt td:first-child { font-size: 16px; }
+    .gantt th:not(:first-child), .gantt td:not(:first-child) { grid-row: 2; }
+    .gantt th { font-size: 14px; }
+    .gantt td:nth-child(2) { grid-column: 1; } .gantt td:nth-child(3) { grid-column: 2; } .gantt td:nth-child(4) { grid-column: 3; } .gantt td:nth-child(5) { grid-column: 4; } .gantt td:nth-child(6) { grid-column: 5; } .gantt td:nth-child(7) { grid-column: 6; } .gantt td:nth-child(8) { grid-column: 7; } .gantt td:nth-child(9) { grid-column: 8; } .gantt td:nth-child(10) { grid-column: 9; }
+    .gantt tbody tr::before { grid-area: 2 / 1 / 3 / -1; }
+  }
+  @media (max-width: 374px) { h1 { font-size: 29px; } h2 { font-size: 28px; } .ctas { gap: 14px 10px; } .ctas .s-btn { gap: 6px; padding-inline: 11px; font-size: 15px; } }
+  @media (prefers-reduced-motion: reduce) { .more { transition: none; } }
 </style>
 <link rel="canonical" href="https://samsm.vercel.app/upi-wrong-payment-recovery/">
 <meta property="og:url" content="https://samsm.vercel.app/upi-wrong-payment-recovery/">
@@ -96,79 +206,84 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#webpage","url":"https://samsm.vercel.app/upi-wrong-payment-recovery/","name":"UPI Recover - Wrong-UPI Payment Recovery","description":"PM case study: a wrong-UPI-payment recovery flow for PhonePe. Problem, metrics, personas, competitor research, RICE, requirements, a clickable prototype, and the PRD-to-sprint plan.","inLanguage":"en","isPartOf":{"@id":"https://samsm.vercel.app/#website"},"mainEntity":{"@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#article"},"breadcrumb":{"@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#breadcrumb"}},{"@type":"Article","@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#article","mainEntityOfPage":{"@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#webpage"},"headline":"UPI Recover: Wrong-UPI Payment Recovery","description":"A product concept that lets a PhonePe user start recovery in one tap, lets the recipient return the money in one tap, and shows both of them exactly where the case stands.","inLanguage":"en","author":{"@id":"https://samsm.vercel.app/#person"},"publisher":{"@id":"https://samsm.vercel.app/#person"},"about":["Wrong UPI payment recovery","Product management case study","PRD and sprint planning"],"sameAs":["https://github.com/cercit/upi-wrong-payment-recovery"]},{"@type":"BreadcrumbList","@id":"https://samsm.vercel.app/upi-wrong-payment-recovery/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samsm.vercel.app/"},{"@type":"ListItem","position":2,"name":"UPI Recover","item":"https://samsm.vercel.app/upi-wrong-payment-recovery/"}]}]}</script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="upi"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="upi"></script>
 
-<header class="hero" id="top"><div class="wrap">
+<header class="hero" id="top"><div class="wrap"><div>
   <div class="eyebrow">PM case study · PhonePe · Wrong-UPI payment recovery</div>
   <h1>UPI Recover: a PM case study on getting back a <mark>wrong UPI payment</mark></h1>
   <p class="lede">A product concept that lets a PhonePe user start recovery in one tap, lets the recipient return the money in one tap, and shows both of them exactly where the case stands.</p>
   <div class="ctas">
-    <a class="btn primary main-action" href="app/">▶ Try the prototype</a>
-    <a class="btn ghost" href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/PRD.md">Read the PRD</a>
-    <a class="btn ghost" href="#sprint">See the sprint plan</a>
-    <a class="btn ghost" href="https://github.com/cercit/upi-wrong-payment-recovery">View on GitHub</a>
+    <a class="s-btn s-btn-main main-action" href="app/">▶ Try the prototype</a>
+    <a class="s-btn" href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/PRD.md">Read the PRD</a>
+    <a class="s-btn" href="#sprint">See the sprint plan</a>
+    <a class="s-btn" href="https://github.com/cercit/upi-wrong-payment-recovery">View on GitHub</a>
   </div>
-  <div class="note hand">"One wrong digit and the money's gone. Now what?"</div>
+  <div class="note">"One wrong digit and the money's gone. Now what?"</div>
+  </div>
+  <div class="s-dial" aria-hidden="true">
+    <svg class="s-dial-arc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" pathLength="100"/></svg>
+    <div class="s-dial-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M10 9.2h4.8M10 11.3h4.8M10 13.4l3.5 3.3M10 13.4h1.2c2.8 0 2.8-4.2 0-4.2"/></svg></div>
+  </div>
 </div></header>
 
 <section id="problem"><div class="wrap">
   <h2>The problem</h2>
-  <div class="grid g2">
-    <div class="card tint-red">
+  <div class="grid g2 open">
+    <div>
       <h3>What happens today</h3>
       <p>When a user sends money to the wrong UPI ID, there is no undo. They have to deal with the recipient, their bank, the recipient's bank, NPCI and sometimes the RBI Ombudsman, with little idea who owns the case or what comes next.</p>
       <p>Money can only come back if the recipient agrees, so every day of delay makes recovery less likely.</p>
     </div>
-    <div class="card">
+    <div class="card goals">
       <h3>Goals</h3>
       <ul class="clean"><li>Faster recovery initiation</li><li>A transparent, trackable process</li><li>More wrong payments actually recovered</li></ul>
-      <h3 style="margin-top:14px">Non-goals</h3>
-      <ul class="clean"><li>Guaranteeing every reversal</li><li>Reversing payments directly</li><li>Preventing every accidental payment</li></ul>
+      <h3>Non-goals</h3>
+      <ul class="clean not"><li>Guaranteeing every reversal</li><li>Reversing payments directly</li><li>Preventing every accidental payment</li></ul>
     </div>
   </div>
-  <div class="grid g3" style="margin-top:18px">
-    <div class="card tint-pur"><div class="eyebrow">North Star</div><div class="kpi">% of eligible wrong-UPI cases recovered</div><div class="formula">recovered ÷ eligible × 100</div></div>
-    <div class="card tint-grn"><div class="eyebrow">L1 metrics</div><div class="kpi" style="font-size:18px">Recovery success rate · successful recoveries · median recovery time</div></div>
-    <div class="card tint-yel"><div class="eyebrow">Counter metrics</div><div class="kpi" style="font-size:18px">Abandonment rate · recovery complaints · % needing manual help</div></div>
+  <div class="grid g3">
+    <div class="well"><div class="eyebrow">North Star</div><div class="kpi">% of eligible wrong-UPI cases recovered</div><div class="formula">recovered ÷ eligible × 100</div></div>
+    <div class="well"><div class="eyebrow">L1 metrics</div><div class="kpi">Recovery success rate · successful recoveries · median recovery time</div></div>
+    <div class="well"><div class="eyebrow">Counter metrics</div><div class="kpi">Abandonment rate · recovery complaints · % needing manual help</div></div>
   </div>
 </div></section>
 
 <section id="users"><div class="wrap">
   <h2>Who it's for</h2>
-  <p style="color:var(--muted);margin-bottom:16px">Two personas with the same problem: Ritika, a metro salaried user, and Sunita, a tier-2 shop owner who needs Hindi, a person to call and a flow that works on slow internet.</p>
-  <div class="tabs" role="tablist">
+  <p class="intro">Two personas with the same problem: Ritika, a metro salaried user, and Sunita, a tier-2 shop owner who needs Hindi, a person to call and a flow that works on slow internet.</p>
+  <div class="tabs s-seg" data-seg role="tablist">
     <button role="tab" aria-selected="true" data-p="p1">Personas</button>
     <button role="tab" aria-selected="false" data-p="p2">Empathy map</button>
     <button role="tab" aria-selected="false" data-p="p3">Journey map</button>
   </div>
-  <figure class="panel" id="p1"><a href="images/persona-poster.webp"><img src="images/persona-poster.webp" alt="User persona poster: Ritika Sharma and Sunita Yadav" loading="lazy" width="1920" height="1080"></a><figcaption>Tap to open full size.</figcaption></figure>
-  <figure class="panel" id="p2" hidden><a href="images/empathy-map.webp"><img src="images/empathy-map.webp" alt="Empathy map: what Ritika thinks, sees, hears and feels" loading="lazy" width="1920" height="1080"></a><figcaption>Think · See · Hear · Feel, and the problem-to-outcome chain.</figcaption></figure>
-  <figure class="panel" id="p3" hidden><a href="images/journey-map.webp"><img src="images/journey-map.webp" alt="Customer journey map from awareness to loyalty" loading="lazy" width="1920" height="1080"></a><figcaption>Five stages, from panic to trust, with pain points and opportunities.</figcaption></figure>
+  <figure class="panel" id="p1"><a class="s-window" href="images/persona-poster.webp"><img src="images/persona-poster.webp" alt="User persona poster: Ritika Sharma and Sunita Yadav" loading="lazy" width="1920" height="1080"></a><figcaption>Tap to open full size.</figcaption></figure>
+  <figure class="panel" id="p2" hidden><a class="s-window" href="images/empathy-map.webp"><img src="images/empathy-map.webp" alt="Empathy map: what Ritika thinks, sees, hears and feels" loading="lazy" width="1920" height="1080"></a><figcaption>Think · See · Hear · Feel, and the problem-to-outcome chain.</figcaption></figure>
+  <figure class="panel" id="p3" hidden><a class="s-window" href="images/journey-map.webp"><img src="images/journey-map.webp" alt="Customer journey map from awareness to loyalty" loading="lazy" width="1920" height="1080"></a><figcaption>Five stages, from panic to trust, with pain points and opportunities.</figcaption></figure>
 </div></section>
 
 <section id="research"><div class="wrap">
   <h2>What competitors do</h2>
-  <p style="color:var(--muted);margin-bottom:16px">15 features benchmarked across Google Pay, Paytm, BHIM, NPCI and payment systems in the UK, EU, Australia, Brazil and the US. <a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/competitor-features.md">Full research with sources →</a></p>
-  <div class="grid g3">
-    <div class="card"><h3>India today</h3><p>Every app shows the payee's bank name before paying, and routes complaints through NPCI's UDIR. But the dispute is a generic form, sometimes locked for 2 days, and the recipient returning the money stays voluntary.</p></div>
-    <div class="card"><h3>Brazil (Pix)</h3><p>The recipient gets a "Return payment" button, a one-tap full or partial return within 90 days. A contest button makes the receiving bank freeze the funds.</p></div>
-    <div class="card"><h3>Australia</h3><p>Report a mistaken payment within 10 business days and the money comes back, even without the recipient agreeing, if it's still there. Speed is everything.</p></div>
+  <p class="intro">15 features benchmarked across Google Pay, Paytm, BHIM, NPCI and payment systems in the UK, EU, Australia, Brazil and the US. <a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/blob/main/docs/competitor-features.md">Full research with sources</a></p>
+  <div class="grid g3 plain">
+    <div><h3>India today</h3><p>Every app shows the payee's bank name before paying, and routes complaints through NPCI's UDIR. But the dispute is a generic form, sometimes locked for 2 days, and the recipient returning the money stays voluntary.</p></div>
+    <div><h3>Brazil (Pix)</h3><p>The recipient gets a "Return payment" button, a one-tap full or partial return within 90 days. A contest button makes the receiving bank freeze the funds.</p></div>
+    <div><h3>Australia</h3><p>Report a mistaken payment within 10 business days and the money comes back, even without the recipient agreeing, if it's still there. Speed is everything.</p></div>
   </div>
-  <p style="margin-top:16px"><b>The gap:</b> no Indian app has a recovery flow built for wrong-payee mistakes, with an owner, a deadline and an easy way for the recipient to return the money.</p>
+  <p class="well wide gap"><b>The gap:</b> no Indian app has a recovery flow built for wrong-payee mistakes, with an owner, a deadline and an easy way for the recipient to return the money.</p>
 </div></section>
 
 <section id="solution"><div class="wrap">
   <h2>The solution</h2>
-  <div class="grid g3">
-    <div class="card tint-red"><span class="num" style="background:var(--red)">1</span><h3>One-tap Recover</h3><p>A "Recover payment" button on every UPI receipt that sends a pre-filled recovery request in seconds, so users report while the money can still be traced.</p></div>
-    <div class="card tint-grn"><span class="num" style="background:var(--grn)">2</span><h3>Easy Return</h3><p>The recipient gets a clear request with a one-tap "Return payment" button, so returning a wrong payment is easier than ignoring it.</p></div>
-    <div class="card tint-blu"><span class="num" style="background:var(--blu)">3</span><h3>Live Tracker</h3><p>A plain-language timeline showing who has the case, what happens next and by when, so users can see progress instead of chasing support.</p></div>
+  <div class="grid g3 features">
+    <div class="card"><span class="num">1</span><h3>One-tap Recover</h3><p>A "Recover payment" button on every UPI receipt that sends a pre-filled recovery request in seconds, so users report while the money can still be traced.</p></div>
+    <div class="card"><span class="num">2</span><h3>Easy Return</h3><p>The recipient gets a clear request with a one-tap "Return payment" button, so returning a wrong payment is easier than ignoring it.</p></div>
+    <div class="card"><span class="num">3</span><h3>Live Tracker</h3><p>A plain-language timeline showing who has the case, what happens next and by when, so users can see progress instead of chasing support.</p></div>
   </div>
-  <h3 style="margin:28px 0 12px">RICE-inspired prioritisation</h3>
-  <div class="tscroll"><table>
+  <h3 class="sub">RICE-inspired prioritisation</h3>
+  <div class="well sheet"><table class="rice">
     <thead><tr><th>Opportunity</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>Priority</th></tr></thead>
     <tbody>
-      <tr><td><b>One-tap Recover</b></td><td><span class="pill H">High</span></td><td><span class="pill H">High</span></td><td><span class="pill H">High</span></td><td><span class="pill H">Low</span></td><td><span class="pill P">P0</span></td></tr>
+      <tr><td><b>One-tap Recover</b></td><td><span class="pill H">High</span></td><td><span class="pill H">High</span></td><td><span class="pill H">High</span></td><td><span class="pill H">Low</span></td><td><span class="pill P P0">P0</span></td></tr>
       <tr><td><b>Easy Return</b></td><td><span class="pill H">High</span></td><td><span class="pill M">Med</span></td><td><span class="pill H">High</span></td><td><span class="pill M">Med</span></td><td><span class="pill P">P1</span></td></tr>
       <tr><td><b>Live Tracker</b></td><td><span class="pill M">Med</span></td><td><span class="pill H">High</span></td><td><span class="pill M">Med</span></td><td><span class="pill L">High</span></td><td><span class="pill P">P2</span></td></tr>
     </tbody>
@@ -177,7 +292,7 @@
 
 <section id="requirements"><div class="wrap">
   <h2>Requirements</h2>
-  <div class="card tint-pur" style="margin-bottom:16px"><h3>Functional</h3><p>Users can raise a recovery request in one tap from any UPI receipt, with the payment details filled in automatically. The recipient gets a one-tap option to return the money, and both sides can follow the case on a live tracker from start to close.</p></div>
+  <div class="well wide"><h3>Functional</h3><p>Users can raise a recovery request in one tap from any UPI receipt, with the payment details filled in automatically. The recipient gets a one-tap option to return the money, and both sides can follow the case on a live tracker from start to close.</p></div>
   <div class="nfr">
     <div><b class="letter">P</b><p><b>Performance:</b> request sent within 10 seconds; tracker updates within 1 minute of a bank update; works on 3G.</p></div>
     <div><b class="letter">Q</b><p><b>Quality:</b> requests auto-filled and eligibility-checked; under 2% sent back for errors.</p></div>
@@ -190,27 +305,27 @@
 
 <section id="screens"><div class="wrap">
   <h2>Screens</h2>
-  <p style="color:var(--muted);margin-bottom:16px">Mock-ups of the core flow. <a class="more" href="app/">Open the clickable prototype →</a></p>
-  <div class="shots">
-    <figure><img src="mockups/1._transaction_receipt_one_tap_recover/screen.webp" width="572" height="1600" alt="Transaction receipt with a Recover payment button" loading="lazy"><figcaption>1 · Receipt with one-tap Recover</figcaption></figure>
-    <figure><img src="mockups/2._recovery_request_submission/screen.webp" width="521" height="1600" alt="Pre-filled recovery request submission" loading="lazy"><figcaption>2 · Pre-filled request</figcaption></figure>
-    <figure><img src="mockups/3._recipient_easy_return_screen/screen.webp" width="538" height="1600" alt="Recipient easy return screen" loading="lazy"><figcaption>3 · Recipient Easy Return</figcaption></figure>
-    <figure><img src="mockups/4._live_recovery_tracker/screen.webp" width="440" height="1600" alt="Live recovery tracker timeline" loading="lazy"><figcaption>4 · Live Tracker</figcaption></figure>
+  <p class="intro">Mock-ups of the core flow. <a class="more" href="app/">Open the clickable prototype</a></p>
+  <div class="shots" tabindex="0" role="group" aria-label="Mock-ups of the core flow">
+    <figure><div class="s-window"><img src="mockups/1._transaction_receipt_one_tap_recover/screen.webp" width="572" height="1600" alt="Transaction receipt with a Recover payment button" loading="lazy"></div><figcaption>1 · Receipt with one-tap Recover</figcaption></figure>
+    <figure><div class="s-window"><img src="mockups/2._recovery_request_submission/screen.webp" width="521" height="1600" alt="Pre-filled recovery request submission" loading="lazy"></div><figcaption>2 · Pre-filled request</figcaption></figure>
+    <figure><div class="s-window"><img src="mockups/3._recipient_easy_return_screen/screen.webp" width="538" height="1600" alt="Recipient easy return screen" loading="lazy"></div><figcaption>3 · Recipient Easy Return</figcaption></figure>
+    <figure><div class="s-window"><img src="mockups/4._live_recovery_tracker/screen.webp" width="440" height="1600" alt="Live recovery tracker timeline" loading="lazy"></div><figcaption>4 · Live Tracker</figcaption></figure>
   </div>
 </div></section>
 
 <section id="sprint"><div class="wrap">
   <h2>From PRD to sprint plan</h2>
-  <p style="color:var(--muted);margin-bottom:18px;max-width:820px">The PRD's P0 and P1 solutions turned into a backlog the team could start on Monday: user stories that pass INVEST, measurable acceptance criteria, sizing, and a week-by-week plan, all tracked in Jira and Trello. Live Tracker (P2) is held for a later release.</p>
+  <p class="intro">The PRD's P0 and P1 solutions turned into a backlog the team could start on Monday: user stories that pass INVEST, measurable acceptance criteria, sizing, and a week-by-week plan, all tracked in Jira and Trello. Live Tracker (P2) is held for a later release.</p>
   <div class="stats">
-    <div><b>9</b><span>user stories, all passing INVEST</span></div>
-    <div><b>48</b><span>acceptance criteria in Given / When / Then</span></div>
-    <div><b>9 wks</b><span>4 two-week sprints + a pilot week</span></div>
-    <div><b>16</b><span>story points across 2 epics</span></div>
+    <div class="well"><b>9</b><span>user stories, all passing INVEST</span></div>
+    <div class="well"><b>48</b><span>acceptance criteria in Given / When / Then</span></div>
+    <div class="well"><b>9 wks</b><span>4 two-week sprints + a pilot week</span></div>
+    <div class="well"><b>16</b><span>story points across 2 epics</span></div>
   </div>
 
-  <h3 style="margin:8px 0 12px">Backlog and sizing</h3>
-  <div class="tscroll"><table>
+  <h3 class="sub">Backlog and sizing</h3>
+  <div class="well sheet"><table class="stories">
     <thead><tr><th>#</th><th>User story</th><th>Size</th><th>Risk</th><th>Impact</th><th>Sprint</th></tr></thead>
     <tbody>
       <tr><td><b>US1</b></td><td>Sender sees a "Recover payment" button on an eligible receipt</td><td>S</td><td>3</td><td>5</td><td>1</td></tr>
@@ -224,10 +339,10 @@
       <tr><td><b>US7</b></td><td>Partial return: send what you have, the case stays open for the rest</td><td>M</td><td>4</td><td>3</td><td>4</td></tr>
     </tbody>
   </table></div>
-  <p style="color:var(--muted);font-size:14px;margin-top:8px">Size: S = 1 week, M = 2 weeks, L = 1 month. Risk and Impact are scored 1–5. Each story carries six acceptance criteria, one per quality lens: Performance, Quality, Reliability, Security, Transparency, Usability.</p>
+  <p class="small">Size: S = 1 week, M = 2 weeks, L = 1 month. Risk and Impact are scored 1–5. Each story carries six acceptance criteria, one per quality lens: Performance, Quality, Reliability, Security, Transparency, Usability.</p>
 
-  <h3 style="margin:26px 0 12px">Week-by-week timeline</h3>
-  <div class="tscroll"><table class="gantt">
+  <h3 class="sub">Week-by-week timeline</h3>
+  <div class="card plan"><table class="gantt">
     <thead><tr><th>Story</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th><th>W8</th><th>W9</th></tr></thead>
     <tbody>
       <tr><td>US1 Recover button</td><td class="demo">✔</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
@@ -242,16 +357,16 @@
       <tr><td>Pilot readiness</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="demo">✔</td></tr>
     </tbody>
   </table></div>
-  <p style="color:var(--muted);font-size:14px;margin-top:8px">Sprints 1–2 build One-tap Recover; Sprints 3–4 build Easy Return. Easy Return can't start until US2b creates cases, so US2b sets the length of the whole plan.</p>
+  <p class="small">Sprints 1–2 build One-tap Recover; Sprints 3–4 build Easy Return. Easy Return can't start until US2b creates cases, so US2b sets the length of the whole plan.</p>
 
-  <h3 style="margin:26px 0 12px">What the review caught before any code</h3>
-  <div class="grid g2">
-    <div class="card tint-red"><h3>A privacy leak</h3><p>A return payment would have shown the sender's UPI ID, which often contains a phone number. Fixed by showing a masked name ("Ritika S."), with a spike planned to prove it can be built.</p></div>
-    <div class="card tint-yel"><h3>Two stories that contradicted each other</h3><p>One story hid the Recover button on ineligible payments, while another needed users to tap it. Fixed with a "Help → I paid the wrong person" entry.</p></div>
-    <div class="card tint-blu"><h3>A quarter-long story</h3><p>"Prefilled request + case ID" was sized XL. Splitting it into a screen (M) and a case service (L) exposed the critical path, and the plan went from 5 to 9 weeks.</p></div>
-    <div class="card tint-grn"><h3>The scam path</h3><p>A scam report must never contact the recipient. It goes straight to the 1930 helpline and cybercrime.gov.in, so scammers can't use the flow to pressure people.</p></div>
+  <h3 class="sub">What the review caught before any code</h3>
+  <div class="grid g2 plain">
+    <div><h3>A privacy leak</h3><p>A return payment would have shown the sender's UPI ID, which often contains a phone number. Fixed by showing a masked name ("Ritika S."), with a spike planned to prove it can be built.</p></div>
+    <div><h3>Two stories that contradicted each other</h3><p>One story hid the Recover button on ineligible payments, while another needed users to tap it. Fixed with a "Help → I paid the wrong person" entry.</p></div>
+    <div><h3>A quarter-long story</h3><p>"Prefilled request + case ID" was sized XL. Splitting it into a screen (M) and a case service (L) exposed the critical path, and the plan went from 5 to 9 weeks.</p></div>
+    <div><h3>The scam path</h3><p>A scam report must never contact the recipient. It goes straight to the 1930 helpline and cybercrime.gov.in, so scammers can't use the flow to pressure people.</p></div>
   </div>
-  <p style="margin-top:18px"><a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/tree/main/sprint-planning">Stories, acceptance criteria, sizing and learnings on GitHub →</a></p>
+  <p class="gap"><a class="more" href="https://github.com/cercit/upi-wrong-payment-recovery/tree/main/sprint-planning">Stories, acceptance criteria, sizing and learnings on GitHub</a></p>
 </div></section>
 
 

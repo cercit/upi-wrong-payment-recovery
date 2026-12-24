@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CaseState, RAMESH_UPI, TXN_ID, UTR, copyText, fastPathLeft, when } from '../../demo';
+import { Dial } from '../Dial';
 import { Icon } from '../Icon';
 
 interface Props {
@@ -54,47 +55,41 @@ export const TransactionReceiptScreen: React.FC<Props> = ({
   ];
 
   return (
-    <div className="flex flex-col w-full px-4 space-y-3 pb-8">
-      <div className="relative overflow-hidden bg-white rounded-2xl shadow-sm p-4 border border-[#e6eeff] flex flex-col items-center text-center">
-        <div className="w-14 h-14 rounded-full bg-[#006c49] flex items-center justify-center shadow-md mb-2">
-          <Icon name="check" className="text-white text-[30px]" />
+    <div className="a-screen">
+      <section className="flex flex-col items-center text-center">
+        <div className="a-paid">
+          <Dial />
+          <div>
+            <p className="a-paid-state text-[15px] font-semibold text-[color-mix(in_srgb,var(--s-ok)_78%,var(--s-ink))]">Payment successful</p>
+            <p className="a-money mt-1">₹4,500</p>
+            <p className="a-label mt-1.5">{when(paidAt)}</p>
+          </div>
         </div>
-        <span className="text-[13px] text-[#006c49] font-bold mb-1">Payment successful</span>
-        <div className="text-[34px] leading-tight text-[#121c2a] font-extrabold tracking-tight font-currency">₹4,500</div>
-        <p className="text-[13px] text-[#4b4452] mt-0.5">{when(paidAt)}</p>
 
-        <div className="w-full text-left mt-4 bg-[#eff4ff] rounded-xl p-3 border border-[#d9e3f6]/60 flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-full bg-[#eedbff] flex items-center justify-center text-[#470085] font-bold text-sm flex-shrink-0">
-            RK
-          </div>
-          <div className="min-w-0">
-            <p className="text-[12px] text-[#4b4452]">Paid to</p>
-            <p className="text-sm text-[#121c2a] font-semibold leading-tight">Ramesh Kumar</p>
-            <p className="text-[13px] text-[#4b4452] break-all">{RAMESH_UPI}</p>
+        <div className="a-field w-full text-left mt-5">
+          <span className="a-disc a-ink">RK</span>
+          <div className="min-w-0 leading-snug">
+            <p className="a-label">Paid to</p>
+            <p className="text-[16px] font-bold tracking-tight">Ramesh Kumar</p>
+            <p className="a-label break-all">{RAMESH_UPI}</p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* P0: One-tap Recover (PRD 8.1) */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#eff4ff] to-[#e6eeff] rounded-2xl shadow-sm p-4 border border-[#e6eeff]">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#ffb95f] via-[#5f259f] to-[#006c49]" />
-        <h2 className="text-base text-[#121c2a] font-bold leading-snug mt-1">{title}</h2>
-        <p className="text-[13px] text-[#4b4452] leading-relaxed mt-1">{body}</p>
+      <section>
+        <h2 className="a-h">{title}</h2>
+        <p className="a-text mt-2">{body}</p>
 
         {noCase && (
-          <p className="inline-flex items-center gap-1 bg-[#d9e3f6] px-2.5 py-1 rounded-full text-[#121c2a] text-[12px] font-medium mt-3">
-            <Icon name="timer" className="text-[15px] text-[#653e00]" />
+          <p className="a-chip mt-3.5">
+            <Icon name="timer" className="a-ink text-[17px]" />
             Fast path: {fastPathLeft(paidAt, now)}
           </p>
         )}
 
-        <button
-          type="button"
-          id="recover-cta-btn"
-          onClick={noCase ? onRecover : onSeeCase}
-          className="w-full mt-3 flex items-center justify-center gap-2 py-3.5 px-3 rounded-full shadow-md active:scale-98 transition-all bg-[#470085] hover:bg-[#5f259f] text-white text-sm font-bold"
-        >
-          <Icon name={noCase ? 'undo' : 'timeline'} className="text-[19px]" />
+        <button type="button" id="recover-cta-btn" onClick={noCase ? onRecover : onSeeCase} className="a-main-btn mt-4">
+          <Icon name={noCase ? 'undo' : 'timeline'} />
           {noCase ? 'Recover payment' : 'See your case'}
         </button>
 
@@ -102,62 +97,59 @@ export const TransactionReceiptScreen: React.FC<Props> = ({
           type="button"
           onClick={() => setShowExplainer(!showExplainer)}
           aria-expanded={showExplainer}
-          className="mt-2 -mb-1 py-2 flex items-center gap-1 text-[#470085] text-[13px] font-semibold"
+          className="a-link w-full mt-3"
         >
           How does this work?
-          <Icon name={showExplainer ? 'expand_less' : 'expand_more'} className="text-[18px]" />
+          <Icon name={showExplainer ? 'expand_less' : 'expand_more'} className="text-[20px]" />
         </button>
         {showExplainer && (
-          <ol className="mt-1 p-3 bg-[#d9e3f6]/60 rounded-xl text-[#121c2a] text-[13px] leading-relaxed space-y-1.5 list-decimal list-inside">
+          <ol className="a-text mt-1 space-y-2 list-decimal pl-5 marker:text-[var(--s-accent-ink)] marker:font-bold">
             <li>We send Ramesh a request with the payment details filled in.</li>
             <li>He can return the money in one tap, with his own UPI PIN.</li>
             <li>If he doesn't reply in 48 hours, the case moves to his bank.</li>
-            <li className="list-none text-[#4b4452]">
+            <li className="list-none -ml-5 pt-1">
               Nobody can promise the money comes back. You will always see who has your case.
             </li>
           </ol>
         )}
-      </div>
+      </section>
 
-      <div className="bg-white rounded-2xl shadow-sm p-4 border border-[#e6eeff]">
-        <h2 className="text-sm text-[#121c2a] font-bold pb-2 border-b border-[#e6eeff]">Payment details</h2>
-        {details.map(([label, value, copyText]) => (
-          <div key={label} className="flex items-center justify-between min-h-11 text-[13px]">
-            <span className="text-[#4b4452]">{label}</span>
-            <span className="flex items-center font-medium text-[#121c2a]">
-              {value}
+      <section>
+        <h2 className="text-[17px] mb-4">Payment details</h2>
+        <div className="a-well px-5 py-2">
+          {details.map(([label, value, copyText]) => (
+            <div key={label} className="a-row flex items-center justify-between gap-3 min-h-[66px] py-2.5">
+              <span className="min-w-0">
+                <span className="a-label block">{label}</span>
+                <span className="block text-[16px] font-semibold tracking-tight">{value}</span>
+              </span>
               {copyText && (
                 <button
                   type="button"
                   aria-label={`Copy ${label}`}
                   onClick={() => copy(copyText, label)}
-                  className="w-10 h-10 -mr-2.5 flex items-center justify-center text-[#4b4452] hover:text-[#470085]"
+                  className="a-disc a-disc-s"
                 >
-                  <Icon name="content_copy" className="text-[18px]" />
+                  <Icon name="content_copy" />
                 </button>
               )}
-            </span>
-          </div>
-        ))}
-      </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-3">
         {actions.map(([icon, label, onClick]) => (
-          <button
-            key={label}
-            type="button"
-            onClick={onClick}
-            className="flex flex-col items-center justify-center p-3 bg-white hover:bg-[#eff4ff] rounded-2xl border border-[#e6eeff] active:scale-95 transition-all text-center"
-          >
-            <span className="w-9 h-9 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#470085] mb-1">
-              <Icon name={icon} className="text-[19px]" />
+          <button key={label} type="button" onClick={onClick} className="a-act">
+            <span className="a-disc a-disc-l">
+              <Icon name={icon} />
             </span>
-            <span className="text-[12px] text-[#121c2a] font-semibold">{label}</span>
+            {label}
           </button>
         ))}
       </div>
 
-      <p className="p-3 bg-[#eff4ff] rounded-xl text-[#4b4452] text-center text-[12px] leading-relaxed border border-[#d9e3f6]/40">
+      <p className="a-label text-center text-balance">
         Concept demo for a case study. No real money moves, and this is not a PhonePe app.
       </p>
     </div>

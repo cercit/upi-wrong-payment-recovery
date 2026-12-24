@@ -1,69 +1,214 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #f8f9ff;
-  --color-surface-dim: #d0dbed;
-  --color-surface-bright: #f8f9ff;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #eff4ff;
-  --color-surface-container: #e6eeff;
-  --color-surface-container-high: #dee9fc;
-  --color-surface-container-highest: #d9e3f6;
-  --color-on-surface: #121c2a;
-  --color-on-surface-variant: #4b4452;
-  --color-inverse-surface: #27313f;
-  --color-inverse-on-surface: #eaf1ff;
-  --color-outline: #7c7483;
-  --color-outline-variant: #cdc3d4;
-  --color-surface-tint: #7841b9;
-  --color-primary: #470085;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #5f259f;
-  --color-on-primary-container: #cda3ff;
-  --color-inverse-primary: #dab9ff;
-  --color-secondary: #006c49;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #6cf8bb;
-  --color-on-secondary-container: #00714d;
-  --color-tertiary: #472a00;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #653e00;
-  --color-on-tertiary-container: #faa213;
-  --color-error: #ba1a1a;
-  --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
-  --color-primary-fixed: #eedbff;
-  --color-primary-fixed-dim: #dab9ff;
-  --color-on-primary-fixed: #2a0053;
-  --color-on-primary-fixed-variant: #5f259f;
-  --color-secondary-fixed: #6ffbbe;
-  --color-secondary-fixed-dim: #4edea3;
-  --color-on-secondary-fixed: #002113;
-  --color-on-secondary-fixed-variant: #005236;
-  --color-tertiary-fixed: #ffddb8;
-  --color-tertiary-fixed-dim: #ffb95f;
-  --color-on-tertiary-fixed: #2a1700;
-  --color-on-tertiary-fixed-variant: #653e00;
-  --color-background: #f8f9ff;
-  --color-on-background: #121c2a;
-  --color-surface-variant: #d9e3f6;
-
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --animate-fadeIn: a-fade .3s var(--s-ease) both;
 }
 
+/* The look comes from the shared soft kit (soft.css, --s-* variables). This app only brings its own purple. */
+html:root {
+  --s-accent: #7440d6;
+  --s-accent-ink: #5b25b8;
+  --s-act: #6b2fd6;
+  --s-act-ink: #fff;
+  --a-dim: rgb(52 44 40 / .5);              /* behind an open sheet */
+  --a-safe: env(safe-area-inset-bottom, 0px);
+  --a-nav: calc(84px + var(--a-safe));      /* the bottom menu; the sending bar sits right on it */
+  --a-pad: 20px;
+  --a-gap: 28px;
+  --a-dial: 124px;
+}
+html[data-theme=dark] {
+  --s-accent: #a27cff;
+  --s-accent-ink: #bda2ff;
+  --s-act: #9f7afa;
+  --s-act-ink: #14052e;
+  --a-dim: rgb(6 6 9 / .66);
+}
+@media (min-width: 768px) { html:root { --a-pad: 32px; --a-gap: 36px; --a-dial: 148px; } }
+@media (min-width: 768px) and (max-height: 959px) { html:root { --a-gap: 28px; } }
+
 @layer base {
-  html, body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--s-bg);
+    color: var(--s-ink);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
-  .font-currency {
-    font-variant-numeric: tabular-nums;
+  h1, h2, h3 { color: var(--s-ink); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :where(button, input, textarea):focus-visible { outline: var(--s-focus); outline-offset: 3px; }
+}
+
+@layer components {
+  /* ---------- Frame: one raised body on a PC, simply the page on a phone ---------- */
+  .a-shell { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 440px; min-height: 100vh; }
+  .a-top { position: sticky; top: 0; z-index: 40; border-radius: inherit; background: var(--s-bg); }
+  .a-top::after, .a-nav::before, .a-send::before { content: ""; position: absolute; left: 0; right: 0; height: 16px; pointer-events: none; }
+  .a-top::after { top: 100%; background: linear-gradient(var(--s-bg), transparent); }
+  .a-nav::before, .a-send::before { bottom: 100%; background: linear-gradient(transparent, var(--s-bg)); }
+  .a-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 70; width: 100%; max-width: 440px; height: var(--a-nav); margin: 0 auto; padding: 10px 82px calc(12px + var(--a-safe)) 14px; background: var(--s-bg); }
+  .a-send { position: sticky; bottom: var(--a-nav); z-index: 30; padding: 12px var(--a-pad) 16px; background: var(--s-bg); }
+  .a-main { flex: 1; display: flex; flex-direction: column; width: 100%; padding-bottom: var(--a-nav); }
+  .a-screen { display: flex; flex-direction: column; gap: var(--a-gap); width: 100%; padding: 8px var(--a-pad) 28px; }
+  .a-scam { scroll-margin-bottom: calc(var(--a-nav) + 104px); }
+  /* The chat button is a wide pill from 521px on: the menu ends where it begins */
+  @media (min-width: 521px) { .a-nav { padding-right: max(32px, 476px - 50vw); } }
+  @media (min-width: 768px) {
+    .a-shell { min-height: 760px; margin: 28px 0 72px; border-radius: var(--s-r-xl); box-shadow: var(--s-up-4); }
+    .a-top { border-radius: var(--s-r-xl) var(--s-r-xl) 0 0; }
+    .a-nav { position: sticky; border-radius: 0 0 var(--s-r-xl) var(--s-r-xl); padding-top: 6px; padding-bottom: 18px; padding-left: 32px; }
+    .a-main { padding-bottom: 0; }
   }
+
+  /* ---------- Tab track with a knob that slides (steps on a PC, the bottom menu) ---------- */
+  .a-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 100%; padding: 5px; border-radius: 999px; box-shadow: var(--s-in-1); }
+  .a-track > button { position: relative; z-index: 1; border-radius: 999px; color: var(--s-label); transition: color .25s ease; }
+  .a-track > button:hover, .a-track > [aria-current] { color: var(--s-ink); }
+  .a-knob { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 999px; background: var(--s-face); box-shadow: var(--s-knob); transition: transform .42s var(--s-ease); }
+  .a-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+  .a-tab .material-symbols-outlined { font-size: 22px; }
+  .a-tab[aria-current] .material-symbols-outlined { color: var(--s-accent); }
+
+  /* ---------- Buttons ---------- */
+  .a-btn, .a-main-btn {
+    display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 54px; padding: 8px 22px; border-radius: 999px;
+    background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-up-2), var(--s-edge); font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em;
+    transition: box-shadow .22s var(--s-ease), color .2s ease, filter .2s ease;
+  }
+  .a-btn:hover { color: var(--s-accent-ink); }
+  .a-btn:active, .a-btn:disabled { box-shadow: var(--s-in-2); }
+  .a-btn:disabled { color: var(--s-label); }
+  .a-main-btn { background: var(--s-act); color: var(--s-act-ink); font-weight: 700; box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .34), inset -2px -2px 5px rgb(0 0 0 / .18); }
+  .a-main-btn:hover { filter: brightness(1.06); }
+  .a-main-btn:active, .a-main-btn:disabled { box-shadow: inset 4px 4px 9px rgb(0 0 0 / .32), inset -3px -3px 7px rgb(255 255 255 / .2); }
+  .a-btn .material-symbols-outlined, .a-main-btn .material-symbols-outlined { font-size: 21px; }
+  .a-link { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; color: var(--s-accent-ink); font-size: 15px; font-weight: 600; }
+  .a-link:hover { color: var(--s-ink); }
+
+  .a-disc {
+    display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%;
+    background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-up-2), var(--s-edge); font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+    transition: box-shadow .22s var(--s-ease), color .2s ease;
+  }
+  .a-disc .material-symbols-outlined { font-size: 21px; }
+  button.a-disc:hover { color: var(--s-accent-ink); }
+  button.a-disc:active, button:active > .a-disc, .a-disc.is-in { box-shadow: var(--s-in-1); }
+  .a-disc-s { width: 38px; height: 38px; box-shadow: var(--s-up-1), var(--s-edge); }
+  .a-disc-s .material-symbols-outlined { font-size: 18px; }
+  .a-disc-l { width: 58px; height: 58px; }
+  .a-disc-l .material-symbols-outlined { font-size: 23px; }
+
+  /* An action: a raised disc with its words under it */
+  .a-act { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--s-ink-2); font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; transition: color .2s ease; }
+  .a-act .a-disc { color: var(--s-accent-ink); }
+  .a-act:hover { color: var(--s-accent-ink); }
+
+  /* ---------- Pressed places ---------- */
+  .a-well { border-radius: var(--s-r-m); background: var(--s-bg); box-shadow: var(--s-in-2); }
+  .a-field { display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 16px; border-radius: 30px; background: var(--s-bg); box-shadow: var(--s-in-2); }
+  .a-row + .a-row { background: var(--s-groove) top / 100% 2px no-repeat; }
+  textarea.a-well { display: block; width: 100%; padding: 16px 18px; border: 0; resize: none; field-sizing: content; color: var(--s-ink); font-size: 16px; line-height: 1.5; }
+
+  /* ---------- Words ---------- */
+  .a-label { color: var(--s-label); font-size: 14px; line-height: 1.4; }
+  .a-text { color: var(--s-ink-2); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+  .a-h { font-size: 21px; }
+  .a-money { color: var(--s-ink); font-size: 46px; font-weight: 700; letter-spacing: -.05em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .a-ink { color: var(--s-accent-ink); }
+  /* A small fact nobody can press: words with a dot, flat on the surface */
+  .a-chip { display: inline-flex; align-items: center; gap: 8px; color: var(--s-ink-2); font-size: 14.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .a-chip i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--s-accent)); }
+
+  /* ---------- One answer out of a few: raised, the chosen one stays pressed ---------- */
+  .a-opt { position: relative; display: flex; align-items: center; gap: 13px; min-height: 56px; padding: 10px 18px; border-radius: 28px; background: var(--s-bg); box-shadow: var(--s-up-2), var(--s-edge); color: var(--s-ink-2); font-size: 15px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: box-shadow .25s var(--s-ease), color .2s ease; }
+  @media (max-width: 767px) { .a-opt { min-height: 52px; } }
+  .a-opt:hover, .a-opt:has(:checked) { color: var(--s-ink); }
+  .a-opt:has(:checked) { box-shadow: var(--s-in-2); }
+  .a-opt:has(:checked) .material-symbols-outlined { color: var(--s-accent); }
+  .a-opt:has(:focus-visible) { outline: var(--s-focus); outline-offset: 3px; }
+  .a-opt input { appearance: none; display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; box-shadow: var(--s-in-1); outline: 0; cursor: pointer; }
+  .a-opt input::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--s-accent); transform: scale(0); transition: transform .3s var(--s-ease); }
+  .a-opt input:checked::before { transform: scale(1); }
+
+  /* ---------- The dial ---------- */
+  .a-dial { position: relative; display: grid; place-items: center; flex: none; width: var(--a-dial); height: var(--a-dial); border-radius: 50%; background: var(--s-bg); box-shadow: inset 7px 7px 15px var(--s-lo), inset -7px -7px 15px var(--s-hi); }
+  .a-dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke: var(--s-accent); stroke-width: 2.4; stroke-linecap: round; }
+  .a-dial-disc { display: grid; place-items: center; width: 66%; height: 66%; border-radius: 50%; background: var(--s-bg); color: var(--s-ink); box-shadow: 7px 7px 14px var(--s-lo), -7px -7px 14px var(--s-hi); }
+  .a-dial-disc .material-symbols-outlined { font-size: 34px; }
+  .a-dial-disc svg { width: 40px; height: 40px; fill: none; stroke: var(--s-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* The paid amount under the dial. On a low screen it stands beside it, so the main button is in sight at once */
+  .a-paid { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  @media (max-height: 959px) and (min-width: 768px) { .a-paid { --a-dial: 108px; gap: 12px; } }
+  @media (max-height: 800px), (max-height: 880px) and (min-width: 768px) {
+    .a-paid { --a-dial: 104px; flex-direction: row; gap: 22px; align-self: stretch; text-align: left; }
+    .a-paid .a-money { font-size: 40px; }
+  }
+
+  /* ---------- Steps: raised knobs on a pressed track ---------- */
+  .a-step { position: relative; display: flex; gap: 18px; padding-bottom: 26px; }
+  .a-step:last-child { padding-bottom: 0; }
+  .a-step:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 20px; bottom: -14px; width: 10px; box-shadow: var(--s-in-1); }
+  .a-step.is-done:not(:last-child)::before { background: linear-gradient(var(--s-accent) 0 0) center / 3px 100% no-repeat; }
+  .a-step .a-disc { position: relative; color: var(--s-label); }
+  .a-step.is-done .a-disc, .a-step.is-now .a-disc { color: var(--s-accent); }
+  .a-step.is-now .a-disc { box-shadow: var(--s-up-1), inset 0 0 0 2.5px var(--s-accent); }
+  .a-step.is-later .a-disc { box-shadow: var(--s-in-1); }
+
+  .a-top img { flex: none; width: 46px; height: 46px; }
+  .a-top h1 { font-size: 18px; }
+  /* Very narrow phones: the title keeps its full words */
+  @media (max-width: 359px) {
+    .a-top header { gap: 8px; }
+    .a-top header > div { gap: 10px; }
+    .a-top .a-disc:not(.a-disc-s), .a-top img { width: 42px; height: 42px; }
+    .a-top h1 { font-size: 17px; }
+    .a-nav { padding-left: 10px; padding-right: 76px; }
+  }
+
+  /* ---------- Sheets ---------- */
+  .a-dim { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; justify-content: flex-end; background: var(--a-dim); animation: a-fade .25s ease both; }
+  .a-sheet { width: 100%; max-width: 440px; max-height: 94vh; margin: 0 auto; padding: 20px 22px calc(26px + var(--a-safe)); overflow-y: auto; border-radius: 34px 34px 0 0; background: var(--s-bg); color: var(--s-ink); animation: a-rise .42s var(--s-ease) both; }
+  .a-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+  .a-sheet-head h3 { display: flex; align-items: center; gap: 11px; font-size: 21px; }
+  .a-sheet-head h3 .material-symbols-outlined { color: var(--s-accent); font-size: 23px; }
+  @media (min-width: 768px) { .a-sheet { margin-bottom: 28px; padding: 24px 30px 32px; border-radius: 40px; } }
+
+  /* ---------- UPI PIN ---------- */
+  .a-pin { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: var(--s-in-1); color: var(--s-ink); font-size: 17px; font-weight: 700; line-height: 1; }
+  .a-pin i { width: 12px; height: 12px; border-radius: 50%; background: var(--s-accent); animation: a-pop .25s var(--s-ease) both; }
+  .a-keys { display: grid; grid-template-columns: repeat(3, 64px); justify-content: space-between; gap: 16px; width: 100%; max-width: 256px; }
+  .a-key { display: grid; place-items: center; height: 64px; border-radius: 50%; background: var(--s-bg); color: var(--s-ink); box-shadow: var(--s-up-2), var(--s-edge); font-size: 23px; font-weight: 600; touch-action: manipulation; transition: box-shadow .16s var(--s-ease), color .2s ease, background-color .25s ease; }
+  .a-key:hover { color: var(--s-accent-ink); }
+  .a-key:active { box-shadow: var(--s-in-2); }
+  .a-key-ok, .a-key-ok:hover { background: var(--s-act); color: var(--s-act-ink); box-shadow: var(--s-up-2), inset 1.5px 1.5px 2px rgb(255 255 255 / .34), inset -2px -2px 5px rgb(0 0 0 / .18); }
+  .a-key-ok:disabled { background: var(--s-bg); color: var(--s-label); box-shadow: var(--s-in-1); }
+
+  .a-note { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px; border-radius: 30px; background: var(--s-bg); box-shadow: var(--s-up-3); font-size: 15px; font-weight: 600; line-height: 1.35; }
+}
+
+@keyframes a-fade { from { opacity: 0; } }
+@keyframes a-rise { from { transform: translateY(40px); } }
+@keyframes a-pop { from { transform: scale(.3); } }
+@keyframes a-ring { from { stroke-dashoffset: 100; } }
+@media (prefers-reduced-motion: no-preference) {
+  .a-draw { animation: a-ring .9s .1s var(--s-ease) both; }
+  .a-draw-tick { animation: a-ring .4s .75s var(--s-ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a-dim, .a-sheet, .a-pin i, .animate-fadeIn { animation: none; }
+  .a-knob, .a-opt, .a-opt input::before, .a-btn, .a-main-btn, .a-disc, .a-key { transition: none; }
+}
+/* Real edges when the system asks for more contrast */
+@media (prefers-contrast: more) {
+  .a-btn, .a-disc, .a-key, .a-opt, .a-field, .a-well, .a-track, .a-note { border: 1px solid var(--s-ink-2); }
+}
+@media (forced-colors: active) {
+  .a-btn, .a-main-btn, .a-disc, .a-key, .a-opt, .a-field, .a-well, .a-track, .a-note { border: 1px solid ButtonText; }
 }
 
 /* Only the icons this app uses, made by tools/icons.py. "block" keeps the icon names hidden while it loads. */
@@ -74,26 +219,20 @@
   font-display: block;
 }
 
-.material-symbols-outlined {
-  font-family: 'UPI Recover Icons';
-  font-weight: normal;
-  font-style: normal;
-  display: inline-block;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Custom scrollbar hiding */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@layer base {
+  .material-symbols-outlined {
+    font-family: 'UPI Recover Icons';
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    flex: none;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    -webkit-font-smoothing: antialiased;
+  }
 }

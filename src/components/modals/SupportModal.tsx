@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '../Icon';
+import { Sheet } from './Sheet';
 
 interface SupportModalProps {
   isOpen: boolean;
@@ -18,48 +19,32 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose, cas
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col justify-end bg-[#27313f]/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-t-3xl p-5 shadow-2xl w-full max-w-lg mx-auto max-h-[85vh] overflow-y-auto pb-safe">
-        <div className="flex items-center justify-between pb-3 border-b border-[#e6eeff]">
-          <h3 className="text-base font-bold text-[#121c2a]">{caseId ? 'Help with your case' : 'Help'}</h3>
+    <Sheet title={caseId ? 'Help with your case' : 'Help'} onClose={onClose}>
+      {caseId && (
+        <p className="a-text mb-6">
+          Case <strong className="text-[var(--s-ink)]">{caseId}</strong>, ₹4,500 to Ramesh Kumar
+        </p>
+      )}
+
+      <div className="flex flex-col gap-5">
+        {OPTIONS.map(([icon, title, detail, toast]) => (
           <button
+            key={title}
             type="button"
-            aria-label="Close"
-            className="w-10 h-10 rounded-full bg-[#eff4ff] flex items-center justify-center text-[#121c2a] hover:bg-[#dee9fc]"
-            onClick={onClose}
+            onClick={() => {
+              onShowToast(toast);
+              onClose();
+            }}
+            className="a-btn !justify-start !gap-4 !min-h-[84px] !py-4 !px-5 !rounded-[30px] text-left"
           >
-            <Icon name="close" className="text-[18px]" />
+            <Icon name={icon} className="a-ink !text-[25px]" />
+            <span>
+              <span className="block text-[17px] font-bold tracking-tight">{title}</span>
+              <span className="a-label block font-normal tracking-normal mt-0.5">{detail}</span>
+            </span>
           </button>
-        </div>
-
-        {caseId && (
-          <p className="mt-4 p-3 rounded-xl bg-[#eff4ff] border border-[#d9e3f6] text-[13px]">
-            Case <strong>{caseId}</strong>, ₹4,500 to Ramesh Kumar
-          </p>
-        )}
-
-        <div className="space-y-3 mt-4">
-          {OPTIONS.map(([icon, title, detail, toast]) => (
-            <button
-              key={title}
-              type="button"
-              onClick={() => {
-                onShowToast(toast);
-                onClose();
-              }}
-              className="w-full flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#e6eeff] hover:border-[#470085] hover:bg-[#eff4ff] transition-all text-left"
-            >
-              <span className="w-10 h-10 rounded-full bg-[#eff4ff] text-[#470085] flex items-center justify-center flex-shrink-0">
-                <Icon name={icon} className="text-[20px]" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-[#121c2a]">{title}</span>
-                <span className="block text-[13px] text-[#4b4452]">{detail}</span>
-              </span>
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
-    </div>
+    </Sheet>
   );
 };
